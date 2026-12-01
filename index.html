@@ -2228,6 +2228,135 @@
     .kp-compare-row span:last-child { display:none; }
   }
 
+  /* ── NUMEROLOGY SECTION ── */
+  .num-bg { background: linear-gradient(180deg, #0b0c0e 0%, #0d0f14 50%, #0b0c0e 100%); }
+  .num-calc-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem; max-width: 680px; margin: 2.5rem auto 0;
+  }
+  .num-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+  .num-input-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .num-input-group.full { grid-column: 1 / -1; }
+  .num-input-group label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+  .num-input-group input {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); padding: 0.6rem 0.9rem; font-size: 0.9rem; outline: none;
+    font-family: var(--font-body);
+    transition: border-color 0.2s;
+  }
+  .num-input-group input:focus { border-color: rgba(249,115,22,0.5); }
+  .num-calc-btn {
+    width: 100%; padding: 0.85rem; border-radius: 10px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--orange), #f59e0b);
+    color: #fff; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.03em;
+    margin-top: 0.5rem; transition: opacity 0.2s;
+  }
+  .num-calc-btn:hover { opacity: 0.9; }
+  .num-results { margin-top: 2.5rem; display: none; }
+  .num-results.show { display: block; }
+  .num-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .num-card {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.4rem 1.2rem; text-align: center; transition: border-color 0.2s, transform 0.2s;
+  }
+  .num-card:hover { border-color: rgba(232,184,109,0.3); transform: translateY(-2px); }
+  .num-card-number {
+    font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300;
+    line-height: 1; color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .num-card-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .num-card-name { font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+  .num-card-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+  .num-detail-panel {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem;
+    margin-top: 1.5rem;
+  }
+  .num-detail-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; color: var(--gold); margin-bottom: 1rem; }
+  .num-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .num-sys-panel { display: none; }
+  .num-sys-panel.active { display: block; }
+  .num-detail-item h5 { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+  .num-detail-item p { font-size: 0.84rem; color: var(--text); line-height: 1.6; }
+  .num-planet-badge {
+    display: inline-block; padding: 0.25rem 0.65rem; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.04em;
+    background: rgba(249,115,22,0.15); color: var(--orange2); border: 1px solid rgba(249,115,22,0.25);
+    margin-bottom: 0.75rem;
+  }
+  .num-compat-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem; }
+  .num-pill {
+    padding: 0.2rem 0.55rem; border-radius: 20px; font-size: 0.72rem;
+    background: rgba(232,184,109,0.1); color: var(--gold); border: 1px solid rgba(232,184,109,0.2);
+  }
+  .num-pill.avoid {
+    background: rgba(239,68,68,0.1); color: #f87171; border-color: rgba(239,68,68,0.2);
+  }
+  .num-info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .num-info-card {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem;
+  }
+  .num-info-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 300; color: var(--gold); margin-bottom: 0.5rem; }
+  .num-info-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── GEM AVOIDANCE SECTION ── */
+  .gemavoid-bg { background: linear-gradient(180deg, #0b0c0e 0%, #100c12 50%, #0b0c0e 100%); }
+  .ga-intro {
+    background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.15);
+    border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 2rem;
+    font-size: 0.84rem; color: #fca5a5; line-height: 1.6;
+  }
+  .ga-intro strong { color: #f87171; }
+  .ga-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .ga-tab {
+    padding: 0.5rem 1.1rem; border-radius: 20px; border: 1px solid var(--border);
+    background: var(--bg3); color: var(--muted); font-size: 0.8rem; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .ga-tab.active, .ga-tab:hover { border-color: var(--orange); color: var(--orange); background: rgba(249,115,22,0.08); }
+  .ga-panel { display: none; }
+  .ga-panel.active { display: block; }
+  .ga-ascendant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .ga-asc-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.3rem;
+  }
+  .ga-asc-card h4 { font-size: 0.95rem; font-weight: 500; color: var(--text); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
+  .ga-asc-card .ga-sign-badge {
+    font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 10px;
+    background: rgba(249,115,22,0.12); color: var(--orange2); border: 1px solid rgba(249,115,22,0.2);
+  }
+  .ga-row { margin-bottom: 0.6rem; }
+  .ga-row-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.25rem; }
+  .ga-pill-group { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .ga-pill {
+    padding: 0.18rem 0.55rem; border-radius: 20px; font-size: 0.7rem;
+    background: rgba(232,184,109,0.1); color: var(--gold); border: 1px solid rgba(232,184,109,0.2);
+  }
+  .ga-pill.danger {
+    background: rgba(239,68,68,0.1); color: #f87171; border-color: rgba(239,68,68,0.2);
+  }
+  .ga-pill.caution {
+    background: rgba(251,146,60,0.1); color: #fb923c; border-color: rgba(251,146,60,0.2);
+  }
+  .ga-rules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .ga-rule-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 1.3rem;
+  }
+  .ga-rule-card h4 { font-size: 0.88rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; display: flex; gap: 0.5rem; align-items: flex-start; }
+  .ga-rule-card h4 span.icon { font-size: 1.1rem; flex-shrink: 0; margin-top: -1px; }
+  .ga-rule-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+  .ga-rule-card .ga-verdict {
+    display: inline-block; margin-top: 0.6rem; font-size: 0.68rem; padding: 0.15rem 0.5rem;
+    border-radius: 10px; font-weight: 500;
+  }
+  .ga-verdict.danger { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+  .ga-verdict.caution { background: rgba(251,146,60,0.12); color: #fb923c; border: 1px solid rgba(251,146,60,0.2); }
+  .ga-verdict.note { background: rgba(96,165,250,0.12); color: #93c5fd; border: 1px solid rgba(96,165,250,0.2); }
+  @media (max-width:640px) {
+    .num-inputs { grid-template-columns: 1fr; }
+    .num-detail-grid { grid-template-columns: 1fr; }
+    .ga-ascendant-grid, .ga-rules-grid { grid-template-columns: 1fr; }
+  }
+
 </style>
 </head>
 <body>
@@ -2250,6 +2379,8 @@
     <a href="#navamsa">Navamsa</a>
     <a href="#nakshatras">Nakshatras</a>
     <a href="#matchmaking">💍 Kundali Match</a>
+    <a href="#numerology">🔢 Numerology</a>
+    <a href="#gemavoid">⛔ Gem Rules</a>
     <a href="#" class="nav-cta" onclick="openCalculator();return false;">Get Your Chart</a>
   </div>
 </nav>
@@ -4350,6 +4481,435 @@
   </div>
 </section>
 
+<!-- ══════════════════════════════════════════════════ -->
+<!-- NUMEROLOGY SECTION                                -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="num-bg" id="numerology">
+  <div class="section-inner">
+    <p class="section-label reveal">Anka Shastra · अंक शास्त्र</p>
+    <h2 class="section-title reveal">World <em>Numerology</em> Systems</h2>
+    <p class="section-desc reveal">Five great numerology traditions — Vedic/Chaldean, Pythagorean/Western, Kabbalah, Chinese, and Personal Dasha cycles — each decoding the hidden mathematics of your life from a different civilizational lens.</p>
+
+    <!-- System selector tabs -->
+    <div class="ga-tabs" style="margin-bottom:1.5rem">
+      <div class="ga-tab active" id="nsys-vedic" onclick="numSysSwitch('vedic',this)">🪐 Vedic / Chaldean</div>
+      <div class="ga-tab" id="nsys-western" onclick="numSysSwitch('western',this)">🌟 Pythagorean / Western</div>
+      <div class="ga-tab" id="nsys-kabbalah" onclick="numSysSwitch('kabbalah',this)">✡ Kabbalah</div>
+      <div class="ga-tab" id="nsys-chinese" onclick="numSysSwitch('chinese',this)">🀄 Chinese</div>
+      <div class="ga-tab" id="nsys-dasha" onclick="numSysSwitch('dasha',this)">🗓 Numerology Dasha</div>
+    </div>
+
+    <!-- ── Vedic / Chaldean Panel ── -->
+    <div class="num-sys-panel active" id="nsp-vedic">
+      <div class="num-calc-card reveal">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.6"><strong style="color:var(--gold)">Chaldean / Vedic System</strong> — The oldest numerology system, originating in ancient Babylon and adopted in Jyotisha. Each number 1–9 is ruled by one of the nine Navagrahas. Letters are assigned values based on their <em>vibrational sound</em> rather than alphabetical position, making this the most spiritually precise system.</div>
+        <div class="num-inputs">
+          <div class="num-input-group full">
+            <label>Full Name at Birth (as on birth certificate)</label>
+            <input type="text" id="num-name" placeholder="e.g. Arjuna Sharma" oninput="clearNumResults()">
+          </div>
+          <div class="num-input-group">
+            <label>Date of Birth (DD)</label>
+            <input type="number" id="num-day" placeholder="DD" min="1" max="31">
+          </div>
+          <div class="num-input-group">
+            <label>Month of Birth (MM)</label>
+            <input type="number" id="num-month" placeholder="MM" min="1" max="12">
+          </div>
+          <div class="num-input-group">
+            <label>Year of Birth (YYYY)</label>
+            <input type="number" id="num-year" placeholder="YYYY" min="1900" max="2100" value="1990">
+          </div>
+        </div>
+        <button class="num-calc-btn" onclick="calcNumerology('vedic')">✦ Reveal Vedic Numbers</button>
+        <div class="num-results" id="numResults">
+          <div class="num-grid" id="numGrid"></div>
+          <div class="num-detail-panel" id="numDetailPanel"></div>
+        </div>
+      </div>
+      <div class="num-info-grid" style="margin-top:2rem">
+        <div class="num-info-card reveal"><h4>🌟 Life Path</h4><p>From your full DOB — the main dharmic lesson of this incarnation and the path your soul chose before birth.</p></div>
+        <div class="num-info-card reveal"><h4>🔤 Destiny</h4><p>From all letters of your birth name — your outer mission and the talents the universe encoded into your name vibration.</p></div>
+        <div class="num-info-card reveal"><h4>❤️ Soul Urge</h4><p>From vowels only — your heart's hidden desire and what truly motivates you at the deepest spiritual level.</p></div>
+        <div class="num-info-card reveal"><h4>🎭 Personality</h4><p>From consonants only — the mask you present to the world and how others perceive you before knowing you deeply.</p></div>
+        <div class="num-info-card reveal"><h4>🔮 Maturity</h4><p>Life Path + Destiny — awakens after age 35–45, describing the ultimate purpose your life builds toward in its second half.</p></div>
+        <div class="num-info-card reveal"><h4>🪐 Navagraha Rulers</h4><p>1=Sun, 2=Moon, 3=Jupiter, 4=Rahu, 5=Mercury, 6=Venus, 7=Ketu, 8=Saturn, 9=Mars. Your numbers reveal your dominant planetary forces.</p></div>
+      </div>
+    </div>
+
+    <!-- ── Western / Pythagorean Panel ── -->
+    <div class="num-sys-panel" id="nsp-western">
+      <div class="num-calc-card reveal">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.6"><strong style="color:var(--gold)">Pythagorean / Western System</strong> — Developed by Pythagoras (~570 BCE) and widely used in modern Western numerology. Letters are assigned 1–9 sequentially (A=1, B=2…Z=8). Master Numbers 11, 22, 33 are preserved and not reduced. This system emphasizes personality and practical life expression.</div>
+        <div class="num-inputs">
+          <div class="num-input-group full">
+            <label>Full Name at Birth</label>
+            <input type="text" id="wnum-name" placeholder="e.g. John Michael Smith" oninput="clearWNum()">
+          </div>
+          <div class="num-input-group">
+            <label>Day of Birth</label>
+            <input type="number" id="wnum-day" placeholder="DD" min="1" max="31">
+          </div>
+          <div class="num-input-group">
+            <label>Month of Birth</label>
+            <input type="number" id="wnum-month" placeholder="MM" min="1" max="12">
+          </div>
+          <div class="num-input-group">
+            <label>Year of Birth</label>
+            <input type="number" id="wnum-year" placeholder="YYYY" min="1900" max="2100" value="1990">
+          </div>
+        </div>
+        <button class="num-calc-btn" onclick="calcWesternNum()">✦ Calculate Western Numbers</button>
+        <div class="num-results" id="wnumResults">
+          <div class="num-grid" id="wnumGrid"></div>
+          <div class="num-detail-panel" id="wnumDetail"></div>
+        </div>
+      </div>
+      <div class="num-info-grid" style="margin-top:2rem">
+        <div class="num-info-card reveal"><h4>🔢 Master Numbers</h4><p>11, 22, and 33 are master numbers in Western numerology — they carry double the vibration of their root (2, 4, 6) and represent high spiritual potential. They are never reduced further.</p></div>
+        <div class="num-info-card reveal"><h4>📊 Pythagorean Table</h4><p>A=1 B=2 C=3 D=4 E=5 F=6 G=7 H=8 I=9 / J=1 K=2 L=3 M=4 N=5 O=6 P=7 Q=8 R=9 / S=1 T=2 U=3 V=4 W=5 X=6 Y=7 Z=8. Sequential assignment by alphabet position.</p></div>
+        <div class="num-info-card reveal"><h4>🔄 Personal Year Cycle</h4><p>Western numerology tracks a 9-year cycle. Your Personal Year = Birth Month + Birth Day + Current Year, reduced to 1–9. Each year has a distinct theme from new beginnings (1) to completion (9).</p></div>
+        <div class="num-info-card reveal"><h4>⚡ Life Challenges</h4><p>Western numerology calculates 4 Life Challenge numbers from your DOB — early, middle, late, and lifelong challenges that reveal the specific karmic lessons you must overcome.</p></div>
+      </div>
+    </div>
+
+    <!-- ── Kabbalah Panel ── -->
+    <div class="num-sys-panel" id="nsp-kabbalah">
+      <div class="num-calc-card reveal">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.6"><strong style="color:var(--gold)">Kabbalah Numerology</strong> — Rooted in Jewish mysticism and the Hebrew Tree of Life (Etz Chaim), this system uses only the name (not the birth date) and maps letters to 1–400 using the Hebrew alphabet values. The modern English adaptation maps A–Z to values 1–400. Only the name vibration matters — revealing your soul's inner essence and spiritual destiny.</div>
+        <div class="num-inputs">
+          <div class="num-input-group full">
+            <label>Name to Analyze (first name, full name, or current used name)</label>
+            <input type="text" id="knum-name" placeholder="e.g. David or Sarah Cohen" oninput="clearKNum()">
+          </div>
+        </div>
+        <button class="num-calc-btn" onclick="calcKabbalah()">✦ Calculate Kabbalah Number</button>
+        <div class="num-results" id="knumResults">
+          <div class="num-detail-panel" id="knumDetail"></div>
+        </div>
+      </div>
+      <div class="num-info-grid" style="margin-top:2rem">
+        <div class="num-info-card reveal"><h4>🌳 Tree of Life</h4><p>The Kabbalah Tree of Life has 10 Sefirot (divine emanations) corresponding to numbers 1–10. Each number represents a rung on the ladder of divine consciousness — from Keter (Crown, 1) to Malkuth (Kingdom, 10).</p></div>
+        <div class="num-info-card reveal"><h4>✡ Hebrew Gematria</h4><p>Gematria is the ancient art of assigning numerical values to Hebrew letters to find hidden meanings in sacred texts. Each word has a numerical total that links it to other words of equal value — revealing divine connections.</p></div>
+        <div class="num-info-card reveal"><h4>🔄 Name Power</h4><p>In Kabbalah, your name is not arbitrary — it is a divine antenna tuned to a specific frequency. Changing your name, adding a letter, or using a nickname shifts your vibrational field significantly.</p></div>
+        <div class="num-info-card reveal"><h4>💫 Sefirot 1–9</h4><p>1=Keter (Crown/Divine Will) · 2=Chokmah (Wisdom) · 3=Binah (Understanding) · 4=Chesed (Mercy) · 5=Geburah (Strength) · 6=Tiferet (Beauty/Balance) · 7=Netzach (Victory) · 8=Hod (Glory) · 9=Yesod (Foundation)</p></div>
+      </div>
+    </div>
+
+    <!-- ── Chinese Panel ── -->
+    <div class="num-sys-panel" id="nsp-chinese">
+      <div class="num-calc-card reveal">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.6"><strong style="color:var(--gold)">Chinese Numerology</strong> — Based on Feng Shui principles and the Lo Shu Magic Square (洛書), Chinese numerology evaluates numbers by their phonetic similarity to auspicious or inauspicious Chinese words. Numbers are not reduced but evaluated individually and in combination. Enter your birth date to generate your Lo Shu Grid — the foundation of Chinese numerology readings.</div>
+        <div class="num-inputs">
+          <div class="num-input-group">
+            <label>Day of Birth</label>
+            <input type="number" id="cnum-day" placeholder="DD" min="1" max="31">
+          </div>
+          <div class="num-input-group">
+            <label>Month of Birth</label>
+            <input type="number" id="cnum-month" placeholder="MM" min="1" max="12">
+          </div>
+          <div class="num-input-group">
+            <label>Year of Birth</label>
+            <input type="number" id="cnum-year" placeholder="YYYY" min="1900" max="2100" value="1990">
+          </div>
+        </div>
+        <button class="num-calc-btn" onclick="calcChinese()">✦ Generate Lo Shu Grid</button>
+        <div class="num-results" id="cnumResults">
+          <div class="num-detail-panel" id="cnumDetail"></div>
+        </div>
+      </div>
+      <div class="num-info-grid" style="margin-top:2rem">
+        <div class="num-info-card reveal"><h4>🀄 Lucky Numbers</h4><p>8 (八 bā) sounds like "prosper/wealth" — most auspicious. 6 (六 liù) sounds like "flow/smooth." 9 (九 jiǔ) sounds like "long-lasting." These are the three most auspicious Chinese numbers.</p></div>
+        <div class="num-info-card reveal"><h4>⛔ Unlucky Numbers</h4><p>4 (四 sì) sounds like "death" (死 sǐ) — most inauspicious. Many Chinese buildings skip the 4th floor. 14 means "want to die." 24 means "easy to die." These are actively avoided in Chinese culture.</p></div>
+        <div class="num-info-card reveal"><h4>🔲 Lo Shu Grid</h4><p>The 3×3 magic square where every row/column/diagonal sums to 15. Numbers 1–9 placed based on your DOB digits reveal personality through presence, absence, and repetition of numbers in the grid.</p></div>
+        <div class="num-info-card reveal"><h4>🐉 Feng Shui Numbers</h4><p>House address, phone, vehicle plate numbers are carefully chosen in Chinese tradition. 518 = "I will prosper." 168 = "prosperity all the way." 888 = "triple prosperity." 444 = extremely inauspicious (triple death).</p></div>
+      </div>
+    </div>
+
+    <!-- ── Numerology Dasha Panel ── -->
+    <div class="num-sys-panel" id="nsp-dasha">
+      <div class="num-calc-card reveal">
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.6"><strong style="color:var(--gold)">Numerology Dasha — Personal Year, Month & Universal Cycles</strong> — Just as Vedic astrology uses Vimshottari Dasha to time life events, numerology uses a 9-year Personal Year cycle. Each year activates a different planetary energy, bringing specific themes, opportunities, and challenges. Enter your birth date and the current year to see your complete timing cycle.</div>
+        <div class="num-inputs">
+          <div class="num-input-group">
+            <label>Day of Birth</label>
+            <input type="number" id="dnum-day" placeholder="DD" min="1" max="31">
+          </div>
+          <div class="num-input-group">
+            <label>Month of Birth</label>
+            <input type="number" id="dnum-month" placeholder="MM" min="1" max="12">
+          </div>
+          <div class="num-input-group">
+            <label>Birth Year</label>
+            <input type="number" id="dnum-byear" placeholder="YYYY" min="1900" max="2100" value="1990">
+          </div>
+          <div class="num-input-group">
+            <label>Reading Year (current)</label>
+            <input type="number" id="dnum-year" placeholder="YYYY" min="2020" max="2040" value="2026">
+          </div>
+        </div>
+        <button class="num-calc-btn" onclick="calcNumDasha()">✦ Calculate My Numerology Dasha</button>
+        <div class="num-results" id="dnumResults">
+          <div class="num-detail-panel" id="dnumDetail"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- GEM AVOIDANCE / WHAT TO AVOID SECTION             -->
+<!-- ══════════════════════════════════════════════════ -->
+<section class="gemavoid-bg" id="gemavoid">
+  <div class="section-inner">
+    <p class="section-label reveal">⚠ Gem Vichar · रत्न विचार</p>
+    <h2 class="section-title reveal">Gemstone <em>Rules & Avoidances</em></h2>
+    <p class="section-desc reveal">Wearing the wrong gemstone can be as harmful as not wearing one at all. Vedic Jyotisha teaches precise rules about which gems to avoid — primarily those belonging to lords of the 6th, 8th, and 12th houses (Trik Bhavas), as well as enemy planets, natural malefics, and gems that conflict with your Lagna lord.</p>
+
+    <div class="ga-intro reveal">
+      <strong>⚠ The Golden Rule:</strong> Never wear a gemstone of a planet that owns the 6th, 8th, or 12th house from your Lagna (Ascendant). These are called <strong>Trik Bhavas</strong> — houses of disease (6H), death &amp; transformation (8H), and loss &amp; liberation (12H). Strengthening their lords amplifies suffering. Always consult a qualified Jyotishi before adopting any gemstone remedy.
+    </div>
+
+    <div class="ga-tabs">
+      <div class="ga-tab active" onclick="gaShowPanel('trik',this)">🔺 Trik Bhava</div>
+      <div class="ga-tab" onclick="gaShowPanel('byascendant',this)">♈ By Ascendant</div>
+      <div class="ga-tab" onclick="gaShowPanel('enemy',this)">⚔ Enemy Planets</div>
+      <div class="ga-tab" onclick="gaShowPanel('combustion',this)">🔥 Gem Rules</div>
+      <div class="ga-tab" onclick="gaShowPanel('vedic',this)">🪐 Vedic Warnings</div>
+      <div class="ga-tab" onclick="gaShowPanel('kp',this)">📐 KP Avoidances</div>
+    </div>
+
+    <!-- Panel 1: Trik Bhava -->
+    <div class="ga-panel active" id="ga-trik">
+      <div class="ga-rules-grid">
+        <div class="ga-rule-card">
+          <h4><span class="icon">⛔</span> Never Wear 6th Lord's Gem</h4>
+          <p>The 6th house is the house of enemies, disease, debts, litigation and obstacles. Strengthening its lord by wearing its gemstone activates these themes powerfully — enemies increase, chronic illness worsens, legal troubles mount. This is one of the most dangerous gem choices in Jyotisha.</p>
+          <span class="ga-verdict danger">⛔ Strictly Avoid</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">☠</span> Never Wear 8th Lord's Gem</h4>
+          <p>The 8th house governs death, sudden calamities, surgery, hidden enemies, chronic sickness, and deep psychological crises. Unless the 8th lord also rules a Kendra (1,4,7,10) and thereby gains a Raja Yoga quality, its gem is to be strictly avoided. Even then, great caution is advised.</p>
+          <span class="ga-verdict danger">⛔ Strictly Avoid</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🌀</span> Be Very Careful with 12th Lord's Gem</h4>
+          <p>The 12th house rules loss, isolation, foreign lands, hospital, jail, and moksha. Its lord's gem can cause financial drain, isolation, hidden enemies operating in the dark, or unnecessary expenses. For spiritually-oriented Lagna like Pisces or Cancer, the 12th lord may be more benign — consult a Jyotishi.</p>
+          <span class="ga-verdict caution">⚠ Use Only Under Guidance</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">💡</span> Exception: Dual Rulership</h4>
+          <p>Some planets rule both a Trik Bhava and a Kendra or Trikona. Example: For Libra Lagna, Mercury rules 9th and 12th — the 9th is powerful and may outweigh the 12th. For such cases, the gem is not strictly forbidden but requires expert evaluation. Never decide alone.</p>
+          <span class="ga-verdict note">ℹ Expert Evaluation Needed</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">📖</span> Textual Basis — BPHS Rule</h4>
+          <p>Brihat Parashara Hora Shastra (BPHS) teaches: "Planets owning the 6th, 8th, and 12th are inauspicious; their remedies should focus on propitiation (mantra, charity) rather than gemstone enhancement, which amplifies both their benefic and malefic effects." Mantras of propitiation for Trik lords are safer than gems.</p>
+          <span class="ga-verdict note">ℹ Propitiate, Don't Strengthen</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🛡</span> Safe Alternatives to Gems</h4>
+          <p>For Trik lords, use <strong>Shanti (pacification) methods</strong> instead: chanting the planet's beej mantra 108 times, donating the planet's materials on its weekday, fasting on its day, or wearing the planet's color briefly (not as jewelry). These calm the planet without dangerously amplifying its energy.</p>
+          <span class="ga-verdict note">ℹ Use Mantra & Charity Instead</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: By Ascendant -->
+    <div class="ga-panel" id="ga-byascendant">
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;">Below are the specific gems to avoid for each of the 12 Lagnas (Ascendants). The danger gems are strictly prohibited; caution gems require expert consultation before use.</p>
+      <div class="ga-ascendant-grid" id="gaAscGrid"></div>
+    </div>
+
+    <!-- Panel 3: Enemy Planet -->
+    <div class="ga-panel" id="ga-enemy">
+      <div class="ga-rules-grid">
+        <div class="ga-rule-card">
+          <h4><span class="icon">⚔</span> Do Not Wear Enemy Planet's Gem</h4>
+          <p>Each planet has natural enemies. Wearing an enemy planet's gemstone alongside your Lagna lord's gem creates inner conflict — like inviting two rivals to the same party. The gems counteract each other and can cause psychological instability, conflicting desires, and stalled progress.</p>
+          <span class="ga-verdict danger">⛔ Avoid Gem Conflicts</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">☀</span> Sun's Enemies</h4>
+          <p>Saturn, Venus, and Rahu are natural enemies of the Sun. <br><br>Avoid wearing <strong>Blue Sapphire (Saturn)</strong>, <strong>Diamond (Venus)</strong>, or <strong>Hessonite (Rahu)</strong> together with <strong>Ruby (Sun)</strong>. Those whose Lagna lord is an enemy of the Sun should consult before wearing Ruby.</p>
+          <span class="ga-verdict caution">⚠ Do Not Combine</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🪐</span> Saturn's Conflicts</h4>
+          <p>Saturn is enemy to Sun, Moon, and Mars. Never combine <strong>Blue Sapphire</strong> with <strong>Ruby, Pearl, or Red Coral</strong>. Wearing Blue Sapphire is additionally risky — it is a "try before you adopt" gemstone; wear in left hand for 3 days first. If problems arise, remove immediately.</p>
+          <span class="ga-verdict danger">⛔ 3-Day Trial Rule for Neelam</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🌙</span> Moon & Mars Enemies</h4>
+          <p>Moon's natural enemies are Rahu and Saturn. Avoid <strong>Pearl with Hessonite or Blue Sapphire</strong>. Mars is enemy to Mercury — avoid <strong>Red Coral with Emerald</strong>. These combinations create inner turbulence — emotional instability, nervous disorders, or anger-anxiety cycles.</p>
+          <span class="ga-verdict caution">⚠ Never Combine These Pairs</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">♀</span> Venus & Mercury</h4>
+          <p>Venus and Mercury are mutual friends, so Diamond + Emerald is generally safe. However, Venus is neutral/enemy to Jupiter — avoid <strong>Diamond with Yellow Sapphire</strong> without chart evaluation. Rahu and Ketu gems (Hessonite + Cat's Eye) should almost never be worn together as they magnify nodes' shadow energy.</p>
+          <span class="ga-verdict caution">⚠ Node Gems — Never Together</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">📋</span> Safe Combinations</h4>
+          <p><strong>Generally safe pairs:</strong> Ruby + Pearl + Red Coral (Sun-Moon-Mars friends) · Yellow Sapphire + Ruby (Jupiter-Sun friends) · Emerald + Diamond (Mercury-Venus friends) · Yellow Sapphire + Emerald (Jupiter-Mercury neutral-friendly).<br><br>Even safe pairs should be evaluated against the full birth chart.</p>
+          <span class="ga-verdict note">ℹ Always Chart-Specific</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4: Other Avoidances -->
+    <div class="ga-panel" id="ga-combustion">
+      <div class="ga-rules-grid">
+        <div class="ga-rule-card">
+          <h4><span class="icon">🔥</span> Do Not Wear a Combust Planet's Gem</h4>
+          <p>When a planet is combust (too close to the Sun in the birth chart), its energy is weak and overwhelmed. Wearing its gemstone does not strengthen it — instead it can cause the Sun to overpower your chart further, burning up the planet's qualities. Wait for favorable dasha periods instead.</p>
+          <span class="ga-verdict caution">⚠ Combustion = Gem Avoidance</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">⬇</span> Debilitated Planet's Gem — Caution</h4>
+          <p>A debilitated planet is in its weakest sign (e.g., Saturn in Aries, Sun in Libra). Many Jyotishis advise against strengthening a debilitated planet with a gemstone, as it rarely produces the planet's best results. Instead, use neecha bhanga (cancellation of debilitation) remedies — mantra and charity.</p>
+          <span class="ga-verdict caution">⚠ Prefer Mantra Remedies</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🩸</span> Blue Sapphire — The Powerful Exception</h4>
+          <p>Saturn's gemstone (Neelam / Blue Sapphire) is unique — it is the fastest-acting and most potent gem in Jyotisha. It can produce miraculous results for some (Capricorn/Aquarius Lagna, strong Saturn in chart) and cause disaster for others within days. <strong>Always do a 3-day trial first.</strong> If you experience accidents, nightmares, sudden loss, or despair — remove it at once.</p>
+          <span class="ga-verdict danger">⛔ Trial Required — No Exceptions</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">📿</span> Heated or Synthetic Gems — Spiritually Null</h4>
+          <p>Heat-treated, irradiated, synthetic, or lab-created gems have no Jyotishic effect — they are spiritually inert. Only a natural, unheated, inclusion-bearing gem contains the planet's energetic signature. A cheap synthetic Ruby does not strengthen the Sun. When in doubt, buy from a certified dealer with a gem lab report (GIA/AGL/GRS).</p>
+          <span class="ga-verdict note">ℹ Natural &amp; Unheated Only</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">📏</span> Weight Matters — Minimum Ratti Rule</h4>
+          <p>A gemstone below the minimum weight produces no tangible result. Traditional rules: Ruby ≥ 3 ratti (0.6ct), Pearl ≥ 5 ratti (1ct), Red Coral ≥ 6 ratti (1.2ct), Emerald ≥ 3 ratti, Yellow Sapphire ≥ 3 ratti, Diamond ≥ 0.5 carat (25ct flawless), Blue Sapphire ≥ 2 ratti, Hessonite ≥ 6 ratti, Cat's Eye ≥ 3 ratti. 1 ratti ≈ 0.182g.</p>
+          <span class="ga-verdict note">ℹ Minimum Weight Required</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">💍</span> Metal, Finger & Day Matter</h4>
+          <p>Gems must be set in the correct metal and worn on the correct finger on the correct day: Ruby → gold, ring finger, Sunday sunrise · Pearl → silver, little finger, Monday · Red Coral → gold/copper, ring finger, Tuesday · Emerald → gold, little finger, Wednesday · Yellow Sapphire → gold, index finger, Thursday · Diamond → platinum/silver, ring/middle, Friday · Blue Sapphire → gold/panchdhatu, middle, Saturday.</p>
+          <span class="ga-verdict note">ℹ Ritual Activation Required</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 5: Vedic Planetary Warnings -->
+    <div class="ga-panel" id="ga-vedic">
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;">Beyond gemstones, Vedic Jyotisha contains detailed warnings about planetary combinations, transits, and life situations that call for caution, remedy, or behavioral adjustment.</p>
+      <div class="ga-rules-grid">
+        <div class="ga-rule-card">
+          <h4><span class="icon">♂</span> Mangal Dosha — Mars Affliction</h4>
+          <p>Mangal Dosha occurs when Mars is placed in the 1st, 4th, 7th, 8th, or 12th house from the Lagna, Moon, or Venus. It is traditionally said to cause friction, delay, or even separation in marriage. <strong>Warnings:</strong> Do not marry a non-Manglik partner without chart evaluation. Do not ignore Dosha cancellation (Mangal Dosha Bhang) — many charts neutralize the dosha automatically. Never remarry hastily after a loss.</p>
+          <span class="ga-verdict danger">⛔ Marriage Matching Required</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🪐</span> Sade Sati — Saturn's 7½ Year Transit</h4>
+          <p>Sade Sati occurs when Saturn transits through the sign before your Moon sign (12th), over your Moon sign (1st), and through the sign after (2nd). It lasts approximately 7.5 years and brings intensified karmic testing. <strong>Avoid during Sade Sati:</strong> Major new ventures, speculative investments, impulsive decisions, changing careers without study, over-spending, confronting authorities, neglecting health, skipping Saturn remedies (blue sapphire only if chart permits, fasting, sesame oil donation on Saturdays).</p>
+          <span class="ga-verdict caution">⚠ 7.5-Year Karmic Test Period</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🐍</span> Kaal Sarp Dosha — Rahu-Ketu Axis Enclosure</h4>
+          <p>Kaal Sarp Dosha forms when all 7 classical planets (Sun through Saturn) are hemmed between Rahu and Ketu. It can cause recurring setbacks, delays, hidden enemies, spiritual restlessness, and sudden reversals of fortune. <strong>Warnings:</strong> Do not wear Hessonite (Rahu) or Cat's Eye (Ketu) gems without expert guidance during Rahu/Ketu periods. Avoid large financial decisions during Eclipse seasons. Perform Naga Panchami puja annually. Avoid alcohol and non-vegetarian food on Saturdays and Tuesdays.</p>
+          <span class="ga-verdict danger">⛔ Eclipse Season Caution</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">⚡</span> Paap Kartari Yoga — Siege of Malefics</h4>
+          <p>When a house or planet is hemmed between two natural malefics (Sun, Mars, Saturn, Rahu, Ketu) on both sides, it suffers Paap Kartari (scissor) Yoga. This house's significations are chronically suppressed. <strong>Specific warnings:</strong> If the 7th house is in Paap Kartari, avoid early marriage or marriage with incompatible temperaments. If the 2nd house is under siege, be extremely conservative with savings and speech. If the Lagna lord is Paap Kartari, health and self-expression require extra protection through mantra and lifestyle.</p>
+          <span class="ga-verdict caution">⚠ Identify Afflicted Houses</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🌑</span> Graha Yuddha — Planetary War</h4>
+          <p>When two planets occupy the same degree within 1° of each other (excluding Sun, Moon, Rahu, Ketu), Graha Yuddha (planetary war) occurs. The planet with the higher declination wins; the loser is weakened. <strong>Avoid during active planetary war:</strong> Depending on which planets are warring, avoid their significations — if Mars and Mercury are at war, avoid legal contracts (Mercury) and surgeries (Mars) simultaneously. The losing planet's gemstone remedy is less effective during the war and for the duration of the dasha.</p>
+          <span class="ga-verdict caution">⚠ Check Planetary War in Chart</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">☀</span> Combustion (Astangata) — Planet Too Close to Sun</h4>
+          <p>A planet within the Sun's combustion orb is said to be Astangata (set/burnt). It loses its natural significations temporarily. <strong>Degree thresholds:</strong> Moon &lt;12°, Mars &lt;17°, Mercury &lt;14° (13° if retrograde), Jupiter &lt;11°, Venus &lt;10° (8° retrograde), Saturn &lt;15°. <strong>Practical warnings:</strong> If your natal planet is combust, its gemstone gives reduced results. During that planet's dasha with a combust transit, avoid major decisions in that planet's domain. For combust Venus — avoid marriage signing; for combust Mercury — avoid contracts.</p>
+          <span class="ga-verdict caution">⚠ Combustion Reduces Gem Efficacy</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🔄</span> Retrograde Planet Warnings</h4>
+          <p>A retrograde planet (vakri graha) in the natal chart has intensified, internalized energy — it revisits, deepens, and sometimes reverses its own themes. <strong>Avoid:</strong> Starting new ventures ruled by a retrograde planet's signification (e.g., retrograde Mercury — avoid launching communications businesses; retrograde Venus — avoid marriage during Venus retrograde transit). The gem of a retrograde planet sometimes gives unpredictable or reversed results — test first with a small stone. Never buy a gemstone during Mercury retrograde (poor quality, wrong purchase).</p>
+          <span class="ga-verdict caution">⚠ Retrograde = Test Gem First</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">📊</span> Ashtakavarga Points — Low Scores</h4>
+          <p>In the Ashtakavarga system, each planet scores 0–8 benefic points in each sign. When a planet has 4 or fewer points in a sign (especially in the house it transits), its transit produces poor results. <strong>Warnings:</strong> Never start important activities when Saturn transits a sign where it has 2 or fewer points. When Jupiter transits a sign with low Ashtakavarga score, don't expect its usual blessings (expansion, children, wealth). Check your Sarvashtakavarga score — a total below 25 in a house indicates chronic weakness there, requiring targeted remedies rather than gemstones alone.</p>
+          <span class="ga-verdict note">ℹ Check Transit Ashtakavarga</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🌙</span> Chandra Bala — Avoid Weak Moon Timing</h4>
+          <p>The Moon's strength at the time of beginning any activity determines its Chandra Bala (lunar strength). The Moon is weakest on Amavasya (new moon), when it is waning significantly, or when it transits your 8th house from natal Moon (Ashtama Chandra). <strong>Strictly avoid starting on Ashtama Chandra:</strong> Do not begin surgery, travel, or business launches when the Moon transits your 8th house from its natal position. Avoid Amavasya for new ventures, signings, or wearing new gemstones for the first time.</p>
+          <span class="ga-verdict danger">⛔ No New Activity on Ashtama Chandra</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">📿</span> Dasha Sandhi — Transition Warning Period</h4>
+          <p>The Sandhi (junction) between two Vimshottari Dashas — the last few months of one Dasha and the first few months of the next — is a vulnerable period. The old Dasha's protective influence is waning and the new Dasha's energy has not yet stabilized. <strong>Avoid during Sandhi:</strong> Major surgery, marriage, property purchase, changing gemstones, beginning new long-term commitments. Perform Dasha Sandhi puja for the incoming Mahadasha lord. Wait until the new Dasha is fully established (usually 6 months in) for major decisions.</p>
+          <span class="ga-verdict caution">⚠ 6-Month Vulnerable Window</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🔺</span> Eclipse (Grahan) Warnings</h4>
+          <p>Solar and Lunar eclipses are considered highly inauspicious for starting new activities in Vedic tradition. <strong>Avoid during eclipses and 15 days on either side:</strong> Do not wear new gemstones for the first time, do not begin important ventures, avoid major surgeries unless emergency, avoid signing contracts. The eclipse period activates the Rahu-Ketu axis powerfully — whatever houses Rahu and Ketu occupy in your chart will be strongly activated. Chant Surya or Chandra mantras during the eclipse if possible.</p>
+          <span class="ga-verdict danger">⛔ No New Gem During Eclipse Window</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🐄</span> Pitra Dosha — Ancestral Debt Warning</h4>
+          <p>Pitra Dosha indicates unresolved karmic debts to ancestors and manifests when the Sun is afflicted (by Rahu, Saturn, or Ketu) in the 9th house or when the 9th lord is severely afflicted. <strong>Effects and warnings:</strong> Repeated miscarriages, difficulty conceiving, persistent career blockages, and unexplained illness can indicate Pitra Dosha. Avoid dismissing ancestral rites. Perform Shraddha ceremonies on Pitru Paksha annually. Do not sell ancestral property hastily. Sun's gemstone (Ruby) may be of limited help — focus on charity, Pitra Tarpan, and feeding crows on Saturdays first.</p>
+          <span class="ga-verdict caution">⚠ Ancestral Remedies First</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 6: KP Avoidances -->
+    <div class="ga-panel" id="ga-kp">
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;">KP (Krishnamurti Paddhati) Astrology has its own precise framework of avoidances, grounded in cuspal sub-lord theory, Significator analysis, and timing precision. KP warns against the same errors as Vedic but with different tools and terminology.</p>
+      <div class="ga-rules-grid">
+        <div class="ga-rule-card">
+          <h4><span class="icon">🔑</span> Never Ignore the Cuspal Sub-Lord</h4>
+          <p>In KP, the Sub-Lord of a house's cusp is the most powerful indicator of whether that house's matters will fructify. <strong>Critical warning:</strong> Do not predict marriage if the 7th cuspal Sub-Lord is in the star of a planet signifying the 6th, 8th, or 12th. Do not predict career success if the 10th cuspal Sub-Lord signifies 8th or 12th. The cusp Sub-Lord overrides even strong planets in that house — this is KP's most fundamental avoidance principle. Gemstones based on 7th house planets are useless if the 7th cuspal Sub-Lord denies the house.</p>
+          <span class="ga-verdict danger">⛔ Sub-Lord Must Not Deny the House</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">📡</span> Significator Conflict — Multiple House Rule</h4>
+          <p>In KP, every planet signifies multiple houses (through occupation, lordship, and star lordship). When a planet simultaneously signifies both the desired house (e.g., 11th for gains) and a denial house (6th, 8th, 12th), it delivers mixed or cancelled results. <strong>Warning:</strong> Do not wear a gem for a planet whose primary signification is a Trik Bhava, even if it also signifies a benefic house. The stronger signification (usually the star lord's house) dominates. Only a planet whose primary significators are 1, 2, 3, 6, 10, 11 from the matter's significator houses is truly helpful.</p>
+          <span class="ga-verdict caution">⚠ Check Full Signification Before Wearing</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">⏱</span> Wrong Timing = Wrong Gem</h4>
+          <p>KP teaches that a gem's benefit depends entirely on the dasha-bhukti-antara being activated. A Yellow Sapphire worn during Jupiter's dasha helps if Jupiter is a positive significator; the same stone worn during Saturn's dasha (when Jupiter's significations are suppressed) may show no result or mild reverse effect. <strong>Warning:</strong> Do not change gemstones during an active Dasha of an adverse planet — wait for the dasha to shift. Never adopt a gem right before a major dasha change without assessing the incoming planet's KP significator list first.</p>
+          <span class="ga-verdict caution">⚠ Timing Gates Gem Efficacy</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🏠</span> KP Gem Rule — 1/5/9/11 Houses Only</h4>
+          <p>In traditional KP practice, remedies (including gemstones) are advised only for planets that primarily signify the 1st (health/self), 5th (intelligence/children/luck), 9th (bhagya/luck/dharma), and 11th (fulfillment of desires) houses. <strong>Strict KP avoidance:</strong> Gems for planets primarily signifying the 2nd and 7th (Maraka — death-inflicting), 8th (obstacles, surgery), and 12th (loss) are avoided just as in traditional Vedic. The 6th house planet in KP can be worn to defeat enemies (litigation, competition) but only during favorable 6th-house dasha periods — not permanently.</p>
+          <span class="ga-verdict note">ℹ KP Gem Houses: 1, 5, 9, 11 Preferred</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🌙</span> KP Ruling Planets — What to Avoid Deciding</h4>
+          <p>KP uses Ruling Planets (RP) — the sign lord, star lord, and sub-lord of the Ascendant and Moon at any given moment — to identify which planets are cosmically "active." <strong>Avoidance rules:</strong> Never make a Prashna (horary) query when the Rising Lagna Sub-Lord is a Marakasthana (2nd/7th) lord for the query. Never choose a gem during a moment when the Ruling Planets strongly activate the 6th, 8th, or 12th cuspal chain. Avoid any KP reading or decision when the Moon is in the 8th or 12th star from the Ascendant star.</p>
+          <span class="ga-verdict caution">⚠ Check Ruling Planets Before Prashna</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">🔄</span> KP vs Traditional — Key Differences</h4>
+          <p>KP explicitly rejects several traditional Vedic avoidances: <strong>Mangal Dosha</strong> — KP does not use Mangal Dosha analysis; it evaluates Mars' actual significators. <strong>Kaal Sarp</strong> — KP does not recognize Kaal Sarp as a dosha. <strong>Sade Sati</strong> — KP does not use Sade Sati as a timing system; it evaluates Saturn's transits through the KP cuspal sub-lord framework instead. <strong>Warning:</strong> Do not apply traditional Vedic avoidances mechanically to a KP chart — the systems use different house division (Placidus vs whole sign) and different delineation logic entirely.</p>
+          <span class="ga-verdict note">ℹ KP Has Its Own Framework</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">📐</span> KP Sublord Weakness — Avoid These Signatures</h4>
+          <p>In KP, specific sublord configurations signal chronic difficulty: <strong>Avoid expecting career results</strong> when 10th cusp Sub-Lord is Saturn (delays, blocks in career regardless of promise) unless Saturn strongly signifies 10/11. <strong>Avoid marriage prediction</strong> when 7th cusp Sub-Lord signifies 1, 6, or 8 alone (denial or hardship in marriage). <strong>Avoid foreign settlement</strong> when 12th cusp Sub-Lord signifies 4 strongly (roots native in homeland). <strong>Avoid expecting children</strong> when 5th cusp Sub-Lord signifies only 1, 2, and 11 without 5th house connection. These are hard denial signatures in KP.</p>
+          <span class="ga-verdict danger">⛔ Denial Sublord = No Gem Can Override</span>
+        </div>
+        <div class="ga-rule-card">
+          <h4><span class="icon">💎</span> KP Gemstone Philosophy Summary</h4>
+          <p>KP's approach to gemstones is fundamentally behavioural and timing-based rather than permanent remedy-based. The classical KP texts state: <em>"A gemstone does not change fate; it amplifies the activated significators. If the significators are negative, the gem amplifies negativity."</em> KP practitioners generally prefer: targeted mantra during active positive dashas, behavioral alignment with significator themes, and muhurta (timing) optimization over permanent gemstone therapy. When a gem is prescribed in KP, it is for the duration of a favorable dasha, not for life.</p>
+          <span class="ga-verdict note">ℹ KP Prefers Timing Over Permanent Gems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -4384,6 +4944,12 @@
       <a href="#" onclick="openFooterModal('muhurta');return false;">Muhurta</a>
       <a href="#" onclick="openMatch();return false;">Compatibility</a>
       <a href="#" onclick="openFooterModal('learn');return false;">Learn Jyotisha</a>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <a href="#numerology">Vedic Numerology</a>
+      <a href="#gemavoid">Gemstone Rules</a>
+      <a href="#gemavoid">What to Avoid</a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -8506,6 +9072,710 @@ function closeFooterModal() {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeNakPop(); closeFooterModal(); }
 });
+
+/* ═══════════════════════════════════════════════════════
+   NUMEROLOGY SYSTEM SWITCHER
+   ═══════════════════════════════════════════════════════ */
+function numSysSwitch(key, el) {
+  document.querySelectorAll('.num-sys-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('[id^="nsys-"]').forEach(t => t.classList.remove('active'));
+  document.getElementById('nsp-' + key).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+/* ═══════════════════════════════════════════════════════
+   VEDIC / CHALDEAN NUMEROLOGY ENGINE
+   ═══════════════════════════════════════════════════════ */
+const NUM_DATA = {
+  1: {
+    name: 'The Leader', planet: '☀ Sun (Surya)', planet_short: 'Sun',
+    color: '#fbbf24', element: 'Fire',
+    traits: 'Independent, pioneering, confident, decisive, innovative',
+    career: 'Politics, management, medicine, government, entrepreneurship',
+    strengths: 'Natural authority, creativity, drive, originality',
+    weaknesses: 'Ego, stubbornness, loneliness, domineering tendency',
+    lucky_gem: 'Ruby (Manikya)', lucky_days: ['Sunday'], lucky_colors: ['Red', 'Gold', 'Orange'],
+    compatible: [1,2,4,9], avoid_num: [6,8],
+    mantra: 'Om Suryaya Namah',
+    desc: 'Life Path 1 is the number of beginnings, leadership, and solar energy. You are here to blaze trails, not follow paths. Your soul\'s purpose is to lead with courage and inspire others through authentic self-expression.'
+  },
+  2: {
+    name: 'The Diplomat', planet: '☽ Moon (Chandra)', planet_short: 'Moon',
+    color: '#e2e8f0', element: 'Water',
+    traits: 'Sensitive, cooperative, intuitive, diplomatic, nurturing',
+    career: 'Counselling, nursing, music, arts, hospitality, psychology',
+    strengths: 'Emotional intelligence, patience, peacemaking, empathy',
+    weaknesses: 'Over-sensitivity, indecision, dependency, mood swings',
+    lucky_gem: 'Pearl (Moti)', lucky_days: ['Monday'], lucky_colors: ['White', 'Silver', 'Cream'],
+    compatible: [1,2,4,8], avoid_num: [5,9],
+    mantra: 'Om Chandraya Namah',
+    desc: 'Life Path 2 is the number of partnership, harmony, and lunar sensitivity. Your gift is the ability to bring people together, to listen, to feel, and to create peace. Your soul thrives through deep connection, not solitary conquest.'
+  },
+  3: {
+    name: 'The Creator', planet: '♃ Jupiter (Guru)', planet_short: 'Jupiter',
+    color: '#fde68a', element: 'Ether / Space',
+    traits: 'Creative, expressive, optimistic, communicative, joyful',
+    career: 'Teaching, writing, acting, music, law, philosophy, travel',
+    strengths: 'Wisdom, generosity, inspiration, spiritual knowledge',
+    weaknesses: 'Scattered focus, over-indulgence, over-optimism',
+    lucky_gem: 'Yellow Sapphire (Pukhraj)', lucky_days: ['Thursday'], lucky_colors: ['Yellow', 'Gold', 'Saffron'],
+    compatible: [3,6,9], avoid_num: [4,8],
+    mantra: 'Om Guruve Namah',
+    desc: 'Life Path 3 is the number of creative self-expression and Jupiterian wisdom. You are blessed with an abundance of ideas, spiritual depth, and the gift of teaching. Your greatest growth comes through sharing knowledge and embracing joy fully.'
+  },
+  4: {
+    name: 'The Builder', planet: '☊ Rahu', planet_short: 'Rahu',
+    color: '#818cf8', element: 'Earth',
+    traits: 'Disciplined, methodical, practical, dependable, hardworking',
+    career: 'Engineering, banking, real estate, IT, research, construction',
+    strengths: 'Persistence, focus, organizational genius, dependability',
+    weaknesses: 'Rigidity, restlessness, unconventional wounds, sudden reversals',
+    lucky_gem: 'Hessonite (Gomed)', lucky_days: ['Saturday', 'Wednesday'], lucky_colors: ['Electric blue', 'Brown', 'Dark grey'],
+    compatible: [1,2,7,8], avoid_num: [3,9],
+    mantra: 'Om Rahave Namah',
+    desc: 'Life Path 4 is governed by the shadow planet Rahu — the force of ambition, sudden breaks, and unconventional paths. You build solid structures through methodical effort, yet Rahu introduces unexpected twists. Your purpose is to create lasting foundations amid life\'s disruptions.'
+  },
+  5: {
+    name: 'The Adventurer', planet: '☿ Mercury (Budha)', planet_short: 'Mercury',
+    color: '#6ee7b7', element: 'Air',
+    traits: 'Versatile, freedom-loving, communicative, clever, restless',
+    career: 'Journalism, marketing, travel, sales, technology, media',
+    strengths: 'Wit, adaptability, networking, quick intelligence',
+    weaknesses: 'Inconsistency, impulsiveness, fear of commitment',
+    lucky_gem: 'Emerald (Panna)', lucky_days: ['Wednesday'], lucky_colors: ['Green', 'Turquoise', 'Light blue'],
+    compatible: [1,3,5,6], avoid_num: [2,4],
+    mantra: 'Om Budhaya Namah',
+    desc: 'Life Path 5 is the number of freedom, Mercury\'s quicksilver mind, and the eternal seeker. You are here to experience, communicate, and bridge worlds. Your restlessness is not a flaw — it is the engine of your evolution. Embrace variety; it is your dharma.'
+  },
+  6: {
+    name: 'The Nurturer', planet: '♀ Venus (Shukra)', planet_short: 'Venus',
+    color: '#f9a8d4', element: 'Water / Earth',
+    traits: 'Loving, responsible, harmonious, artistic, service-oriented',
+    career: 'Medicine, design, fashion, social work, music, hospitality',
+    strengths: 'Compassion, beauty, harmony, creative vision',
+    weaknesses: 'Self-sacrifice excess, control tendencies, perfectionism',
+    lucky_gem: 'Diamond or White Sapphire', lucky_days: ['Friday'], lucky_colors: ['Pink', 'White', 'Pastel blue'],
+    compatible: [3,4,6,9], avoid_num: [1,5],
+    mantra: 'Om Shukraya Namah',
+    desc: 'Life Path 6 is the number of love, beauty, and Venusian grace. You are the cosmic nurturer — here to serve, heal, and beautify the world. Your home is your temple, your relationships your greatest teaching. The challenge is to give without losing yourself.'
+  },
+  7: {
+    name: 'The Mystic', planet: '☋ Ketu', planet_short: 'Ketu',
+    color: '#c084fc', element: 'Ether / Fire',
+    traits: 'Introspective, analytical, spiritual, intuitive, perfectionist',
+    career: 'Research, spirituality, psychology, astrology, philosophy, healing',
+    strengths: 'Depth of perception, spiritual insight, analytical mastery',
+    weaknesses: 'Isolation, detachment, inner restlessness, spiritual confusion',
+    lucky_gem: 'Cat\'s Eye (Lahsuniya)', lucky_days: ['Tuesday', 'Saturday'], lucky_colors: ['Violet', 'Smoky grey', 'Maroon'],
+    compatible: [2,7], avoid_num: [1,8,9],
+    mantra: 'Om Ketave Namah',
+    desc: 'Life Path 7 is governed by Ketu — the planet of moksha, past lives, and spiritual dissolution. You are the eternal seeker of hidden truths. Your purpose is not of the outer world but the inner cosmos. Solitude is your sanctuary; wisdom your true wealth.'
+  },
+  8: {
+    name: 'The Karmic Force', planet: '♄ Saturn (Shani)', planet_short: 'Saturn',
+    color: '#94a3b8', element: 'Earth / Air',
+    traits: 'Ambitious, disciplined, authoritative, resilient, strategic',
+    career: 'Business, law, government, finance, real estate, engineering',
+    strengths: 'Endurance, strategic mind, material mastery, karmic understanding',
+    weaknesses: 'Control issues, karmic delays, isolation, ruthlessness',
+    lucky_gem: 'Blue Sapphire (Neelam) — with 3-day trial', lucky_days: ['Saturday'], lucky_colors: ['Dark blue', 'Black', 'Dark grey'],
+    compatible: [2,4,8], avoid_num: [1,3,6],
+    mantra: 'Om Shanaischaraya Namah',
+    desc: 'Life Path 8 is the most karmic number, ruled by Saturn — the lord of time, discipline, and cosmic justice. Your soul has chosen the path of mastery through challenge. What comes to you comes slowly but stays permanently. The universe asks you to earn everything — and what you earn, you keep forever.'
+  },
+  9: {
+    name: 'The Sage', planet: '♂ Mars (Mangal)', planet_short: 'Mars',
+    color: '#fca5a5', element: 'Fire',
+    traits: 'Humanitarian, brave, compassionate, intense, idealistic',
+    career: 'Military, medicine, activism, sports, politics, spiritual leadership',
+    strengths: 'Courage, selflessness, healing energy, universal love',
+    weaknesses: 'Aggression, impulsiveness, difficulty letting go, over-idealism',
+    lucky_gem: 'Red Coral (Moonga)', lucky_days: ['Tuesday'], lucky_colors: ['Red', 'Deep orange', 'Crimson'],
+    compatible: [1,3,6,9], avoid_num: [4,7,8],
+    mantra: 'Om Mangalaya Namah',
+    desc: 'Life Path 9 is the number of completion, Mars\' fire, and universal compassion. You are an old soul who has lived many lives and now comes to serve humanity at the largest scale. Your purpose is to transform your personal story into a gift for all beings.'
+  }
+};
+
+/* ── Shared reduction helpers ── */
+function reduceNum(n) {
+  while (n > 9) n = String(n).split('').reduce((s,d)=>s+parseInt(d),0);
+  return n;
+}
+function masterReduce(n) {
+  if (n===11||n===22||n===33) return n;
+  return reduceNum(n);
+}
+
+/* ── Chaldean mapping (Vedic-aligned) ── */
+const CHALDEAN = {a:1,b:2,c:3,d:4,e:5,f:8,g:3,h:5,i:1,j:1,k:2,l:3,m:4,n:5,o:7,p:8,q:1,r:2,s:3,t:4,u:6,v:6,w:6,x:5,y:1,z:7};
+/* ── Pythagorean mapping (Western) ── */
+const PYTHAG = {a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8};
+const VOWELS = new Set(['a','e','i','o','u']);
+
+function nameSum(name, map, vowelsOnly, consOnly) {
+  let s=0;
+  name.toLowerCase().split('').forEach(ch=>{
+    if(!map[ch]) return;
+    if(vowelsOnly && !VOWELS.has(ch)) return;
+    if(consOnly && VOWELS.has(ch)) return;
+    s+=map[ch];
+  });
+  return s||1;
+}
+
+/* ══ VEDIC / CHALDEAN CALCULATOR ══ */
+function calcNumerology() {
+  const name=(document.getElementById('num-name').value||'').trim();
+  const day=parseInt(document.getElementById('num-day').value)||0;
+  const mon=parseInt(document.getElementById('num-month').value)||0;
+  const yr=parseInt(document.getElementById('num-year').value)||0;
+  if(!name||!day||!mon||!yr){alert('Please fill in your full name and complete date of birth.');return;}
+
+  const lifePath    = reduceNum(reduceNum(day)+reduceNum(mon)+reduceNum(yr));
+  const destiny     = reduceNum(nameSum(name,CHALDEAN,false,false));
+  const soulUrge    = reduceNum(nameSum(name,CHALDEAN,true,false));
+  const personality = reduceNum(nameSum(name,CHALDEAN,false,true));
+  const maturity    = reduceNum(lifePath+destiny);
+  const bridge      = Math.abs(lifePath-destiny)||9;
+
+  const numbers=[
+    {key:lifePath,    label:'Life Path',    emoji:'🌟'},
+    {key:destiny,     label:'Destiny',      emoji:'🔤'},
+    {key:soulUrge,    label:'Soul Urge',    emoji:'❤️'},
+    {key:personality, label:'Personality',  emoji:'🎭'},
+    {key:maturity,    label:'Maturity',     emoji:'🔮'},
+    {key:bridge,      label:'Bridge',       emoji:'🌉'}
+  ];
+
+  document.getElementById('numGrid').innerHTML=numbers.map(n=>{
+    const d=NUM_DATA[n.key]||NUM_DATA[9];
+    return `<div class="num-card" style="border-top:3px solid ${d.color}">
+      <div class="num-card-number" style="color:${d.color}">${n.key}</div>
+      <div class="num-card-label">${n.emoji} ${n.label}</div>
+      <div class="num-card-name">${d.name}</div>
+      <div class="num-card-desc">${d.planet_short} · ${d.element}</div>
+    </div>`;
+  }).join('');
+
+  const lp=NUM_DATA[lifePath]||NUM_DATA[9];
+  const dest=NUM_DATA[destiny]||NUM_DATA[9];
+  const soul=NUM_DATA[soulUrge]||NUM_DATA[9];
+  const pers=NUM_DATA[personality]||NUM_DATA[9];
+  const mat=NUM_DATA[maturity]||NUM_DATA[9];
+
+  document.getElementById('numDetailPanel').innerHTML=`
+    <div class="num-planet-badge">${lp.planet} · Life Path ${lifePath}</div>
+    <h3>Your Life Path ${lifePath}: ${lp.name}</h3>
+    <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem">${lp.desc}</p>
+    <div class="num-detail-grid">
+      <div class="num-detail-item"><h5>Core Traits</h5><p>${lp.traits}</p></div>
+      <div class="num-detail-item"><h5>Career Paths</h5><p>${lp.career}</p></div>
+      <div class="num-detail-item"><h5>Strengths</h5><p>${lp.strengths}</p></div>
+      <div class="num-detail-item"><h5>Challenges</h5><p>${lp.weaknesses}</p></div>
+      <div class="num-detail-item"><h5>Lucky Gemstone</h5><p>${lp.lucky_gem}</p></div>
+      <div class="num-detail-item"><h5>Beej Mantra</h5><p>${lp.mantra} · 108×</p></div>
+      <div class="num-detail-item"><h5>Lucky Colors</h5><p>${lp.lucky_colors.join(', ')}</p></div>
+      <div class="num-detail-item"><h5>Lucky Days</h5><p>${lp.lucky_days.join(', ')}</p></div>
+    </div>
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+      <h5 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.75rem">Number Compatibility</h5>
+      <div style="display:flex;gap:1.25rem;flex-wrap:wrap">
+        <div><div style="font-size:0.68rem;color:var(--muted);margin-bottom:0.3rem">Compatible</div>
+          <div class="num-compat-row">${lp.compatible.map(n=>`<span class="num-pill">${n}</span>`).join('')}</div></div>
+        <div><div style="font-size:0.68rem;color:var(--muted);margin-bottom:0.3rem">Use Caution</div>
+          <div class="num-compat-row">${lp.avoid_num.map(n=>`<span class="num-pill avoid">${n}</span>`).join('')}</div></div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div>
+        <h5 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.4rem">Destiny ${destiny} · ${dest.name}</h5>
+        <p style="font-size:0.78rem;color:var(--muted);line-height:1.5">${dest.traits}. Career: ${dest.career}.</p>
+      </div>
+      <div>
+        <h5 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.4rem">Soul Urge ${soulUrge} · ${soul.name}</h5>
+        <p style="font-size:0.78rem;color:var(--muted);line-height:1.5">Hidden desire: ${soul.traits}.</p>
+      </div>
+      <div>
+        <h5 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.4rem">Personality ${personality} · ${pers.name}</h5>
+        <p style="font-size:0.78rem;color:var(--muted);line-height:1.5">How others see you: ${pers.traits}.</p>
+      </div>
+      <div>
+        <h5 style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.4rem">Maturity ${maturity} · ${mat.name}</h5>
+        <p style="font-size:0.78rem;color:var(--muted);line-height:1.5">After 40: ${mat.traits}. Planet: ${mat.planet_short}.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;font-size:0.72rem;color:var(--muted);font-style:italic">✦ Chaldean / Vedic system · Navagraha planetary rulerships · Bridge Number = |Life Path − Destiny| = how to harmonize your inner and outer self.</p>
+  `;
+  document.getElementById('numResults').classList.add('show');
+  document.getElementById('numResults').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function clearNumResults(){document.getElementById('numResults').classList.remove('show');}
+
+/* ══ WESTERN / PYTHAGOREAN CALCULATOR ══ */
+const W_NUM_DATA = {
+  1:{name:'The Pioneer',traits:'Leadership, independence, originality',career:'Entrepreneurship, management, sports, government',strengths:'Drive, creativity, self-sufficiency',challenge:'Ego, isolation, arrogance',color:'#fbbf24'},
+  2:{name:'The Peacemaker',traits:'Cooperation, sensitivity, diplomacy',career:'Counseling, HR, music, healthcare, education',strengths:'Empathy, patience, intuition',challenge:'Codependency, timidity, over-sensitivity',color:'#e2e8f0'},
+  3:{name:'The Creative',traits:'Expression, joy, communication',career:'Arts, writing, acting, marketing, speaking',strengths:'Charisma, optimism, creativity',challenge:'Scattered energy, shallowness, gossip',color:'#fde68a'},
+  4:{name:'The Builder',traits:'Order, discipline, hard work, stability',career:'Engineering, accounting, construction, law, science',strengths:'Reliability, precision, endurance',challenge:'Rigidity, stubbornness, over-seriousness',color:'#86efac'},
+  5:{name:'The Adventurer',traits:'Freedom, change, versatility, travel',career:'Journalism, travel, sales, technology, media',strengths:'Adaptability, wit, curiosity',challenge:'Restlessness, addiction, non-commitment',color:'#6ee7b7'},
+  6:{name:'The Nurturer',traits:'Love, responsibility, harmony, service',career:'Medicine, social work, design, teaching, hospitality',strengths:'Compassion, healing, artistic sense',challenge:'Perfectionism, control, self-sacrifice',color:'#f9a8d4'},
+  7:{name:'The Seeker',traits:'Analysis, introspection, spirituality, research',career:'Science, research, philosophy, astrology, healing',strengths:'Depth, wisdom, analytical mastery',challenge:'Isolation, cynicism, perfectionism',color:'#c084fc'},
+  8:{name:'The Powerhouse',traits:'Ambition, authority, abundance, achievement',career:'Business, finance, law, real estate, politics',strengths:'Efficiency, leadership, strategic thinking',challenge:'Materialism, control, work-life imbalance',color:'#94a3b8'},
+  9:{name:'The Humanitarian',traits:'Compassion, idealism, universal love, completion',career:'Medicine, activism, art, spiritual leadership, healing',strengths:'Selflessness, global vision, creativity',challenge:'Letting go, disillusionment, martyrdom',color:'#fca5a5'},
+  11:{name:'Master Intuitive',traits:'Inspiration, spiritual insight, visionary leadership',career:'Spiritual teaching, arts, healing, psychology, media',strengths:'Psychic sensitivity, inspiration, idealism',challenge:'Extreme sensitivity, anxiety, impracticality',color:'#a5f3fc'},
+  22:{name:'Master Builder',traits:'Visionary practicality, transformative building',career:'Architecture, global business, philanthropy, government',strengths:'Can manifest enormous dreams into reality',challenge:'Overwhelming pressure, perfectionism, burnout',color:'#fde68a'},
+  33:{name:'Master Teacher',traits:'Compassionate wisdom, healing, universal service',career:'Spiritual leadership, humanitarian work, medicine, art',strengths:'Highest vibration of creative expression and love',challenge:'Extreme self-sacrifice, idealism, difficulty with limits',color:'#f9a8d4'}
+};
+
+function calcWesternNum(){
+  const name=(document.getElementById('wnum-name').value||'').trim();
+  const day=parseInt(document.getElementById('wnum-day').value)||0;
+  const mon=parseInt(document.getElementById('wnum-month').value)||0;
+  const yr=parseInt(document.getElementById('wnum-year').value)||0;
+  if(!name||!day||!mon||!yr){alert('Please fill name and birth date.');return;}
+
+  // Life Path — reduce each part separately, preserve masters at final step
+  const lpRaw = reduceNum(day)+reduceNum(mon)+reduceNum(yr);
+  const lifePath = masterReduce(lpRaw);
+  const expression = masterReduce(nameSum(name,PYTHAG,false,false));
+  const heartDesire = masterReduce(nameSum(name,PYTHAG,true,false));
+  const personality = masterReduce(nameSum(name,PYTHAG,false,true));
+  const maturity = masterReduce(reduceNum(lifePath)+reduceNum(expression));
+  // Personal Year
+  const curYear = new Date().getFullYear();
+  const personalYear = masterReduce(reduceNum(day)+reduceNum(mon)+reduceNum(curYear));
+  // Life Challenges
+  const c1=Math.abs(reduceNum(mon)-reduceNum(day));
+  const c2=Math.abs(reduceNum(day)-reduceNum(yr));
+  const c3=Math.abs(c1-c2);
+  const c4=Math.abs(reduceNum(mon)-reduceNum(yr));
+
+  const PY_THEMES=['','New Beginnings · Planting seeds · Independence · Starting fresh',
+    'Partnership · Cooperation · Patience · Relationships need attention',
+    'Self-expression · Creativity · Social expansion · Communication',
+    'Hard work · Foundation-building · Discipline · Avoid shortcuts',
+    'Change · Freedom · Travel · Unexpected opportunities · Adventure',
+    'Home · Family · Service · Love · Responsibility · Healing',
+    'Inner growth · Reflection · Spiritual seeking · Rest · Analysis',
+    'Harvest · Ambition · Financial opportunity · Recognition · Power',
+    'Completion · Release · Endings · Transition · Universal service'];
+
+  const lp=W_NUM_DATA[lifePath]||W_NUM_DATA[9];
+  const exp=W_NUM_DATA[expression]||W_NUM_DATA[9];
+  const py=W_NUM_DATA[personalYear]||W_NUM_DATA[reduceNum(personalYear)||1];
+  const pyTheme=PY_THEMES[reduceNum(personalYear)||1]||PY_THEMES[1];
+
+  const numbers=[
+    {key:lifePath,label:'Life Path',emoji:'🌟'},
+    {key:expression,label:'Expression',emoji:'🔤'},
+    {key:heartDesire,label:'Heart Desire',emoji:'❤️'},
+    {key:personality,label:'Personality',emoji:'🎭'},
+    {key:maturity,label:'Maturity',emoji:'🔮'},
+    {key:personalYear,label:'Personal Year '+curYear,emoji:'📅'}
+  ];
+
+  document.getElementById('wnumGrid').innerHTML=numbers.map(n=>{
+    const d=W_NUM_DATA[n.key]||W_NUM_DATA[9];
+    return `<div class="num-card" style="border-top:3px solid ${d.color}">
+      <div class="num-card-number" style="color:${d.color}">${n.key}</div>
+      <div class="num-card-label">${n.emoji} ${n.label}</div>
+      <div class="num-card-name">${d.name}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('wnumDetail').innerHTML=`
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--gold);margin-bottom:1rem">Life Path ${lifePath}: ${lp.name}</h3>
+    <div class="num-detail-grid" style="margin-bottom:1.5rem">
+      <div class="num-detail-item"><h5>Core Traits</h5><p>${lp.traits}</p></div>
+      <div class="num-detail-item"><h5>Career</h5><p>${lp.career}</p></div>
+      <div class="num-detail-item"><h5>Strengths</h5><p>${lp.strengths}</p></div>
+      <div class="num-detail-item"><h5>Life Challenge</h5><p>${lp.challenge}</p></div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:1.25rem;margin-bottom:1.25rem">
+      <div class="num-planet-badge" style="margin-bottom:0.75rem">📅 Personal Year ${personalYear} in ${curYear}</div>
+      <h4 style="font-size:0.95rem;font-weight:500;color:var(--text);margin-bottom:0.5rem">${py.name} Year — ${pyTheme.split('·')[0].trim()}</h4>
+      <p style="font-size:0.8rem;color:var(--muted);line-height:1.6">${pyTheme}</p>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:1.25rem;margin-bottom:1.25rem">
+      <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.75rem">Life Challenges (Pythagorean)</div>
+      <div class="num-detail-grid">
+        <div class="num-detail-item"><h5>1st Challenge (Youth)</h5><p>Number ${c1||1} — ${W_NUM_DATA[c1||1]?.name||'The Pioneer'}</p></div>
+        <div class="num-detail-item"><h5>2nd Challenge (Midlife)</h5><p>Number ${c2||1} — ${W_NUM_DATA[c2||1]?.name||'The Pioneer'}</p></div>
+        <div class="num-detail-item"><h5>3rd Challenge (Prime)</h5><p>Number ${c3||1} — ${W_NUM_DATA[c3||1]?.name||'The Pioneer'}</p></div>
+        <div class="num-detail-item"><h5>4th Challenge (Lifelong)</h5><p>Number ${c4||1} — ${W_NUM_DATA[c4||1]?.name||'The Pioneer'}</p></div>
+      </div>
+    </div>
+    <p style="font-size:0.72rem;color:var(--muted);font-style:italic">✦ Pythagorean system · Sequential A=1 to Z=8 · Master Numbers 11, 22, 33 preserved · Personal Year resets on January 1st each year.</p>
+  `;
+  document.getElementById('wnumResults').classList.add('show');
+  document.getElementById('wnumResults').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function clearWNum(){document.getElementById('wnumResults').classList.remove('show');}
+
+/* ══ KABBALAH CALCULATOR ══ */
+const KAB_MAP={a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:10,k:11,l:12,m:13,n:14,o:15,p:16,q:17,r:18,s:19,t:20,u:21,v:22,w:23,x:24,y:25,z:26};
+const SEFIROT=['',' — Keter (Crown) · Divine Will · Pure consciousness · The highest point of existence where the divine spark first emerges',
+  ' — Chokmah (Wisdom) · Flash of insight · First awareness · The raw force of creative intelligence before it takes form',
+  ' — Binah (Understanding) · Womb of creation · Form-giving intelligence · Where divine wisdom is processed into comprehension',
+  ' — Chesed (Mercy) · Loving-kindness · Expansion · Generosity · Unconditional love flowing outward in all directions',
+  ' — Geburah (Strength) · Divine discipline · Justice · The power to cut away what does not serve the highest good',
+  ' — Tiferet (Beauty) · Heart center · Balance · Harmony · The perfect integration of mercy and strength in the Self',
+  ' — Netzach (Victory) · Desire · Creativity · Emotions · The raw primal force of feeling and artistic expression',
+  ' — Hod (Glory) · Intellect · Communication · Logic · The messenger between divine will and earthly manifestation',
+  ' — Yesod (Foundation) · Ego · Astral plane · The receptacle of all higher energies, transmitting them to the material world',
+  ' — Malkuth (Kingdom) · Physical world · Completion · Where the divine becomes fully manifest in earthly reality'];
+
+function calcKabbalah(){
+  const name=(document.getElementById('knum-name').value||'').trim();
+  if(!name){alert('Please enter a name.');return;}
+  let sum=0;
+  name.toLowerCase().split('').forEach(ch=>{if(KAB_MAP[ch]) sum+=KAB_MAP[ch];});
+  while(sum>9) sum=String(sum).split('').reduce((s,d)=>s+parseInt(d),0);
+  const num=sum||1;
+  const sefDesc=SEFIROT[num]||'';
+  document.getElementById('knumDetail').innerHTML=`
+    <div class="num-planet-badge">✡ Kabbalah Number ${num}</div>
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--gold);margin-bottom:0.5rem">${num}${sefDesc.split('·')[0]}</h3>
+    <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem">${sefDesc.split('·').slice(1).join('·').trim()}</p>
+    <div class="num-detail-grid">
+      <div class="num-detail-item"><h5>Name Analyzed</h5><p>"${name}" → Kabbalah vibration: ${num}</p></div>
+      <div class="num-detail-item"><h5>Sefirah</h5><p>${sefDesc.split('(')[1]?.split(')')[0]||'Divine emanation'}</p></div>
+      <div class="num-detail-item"><h5>Name Power</h5><p>In Kabbalah, your name is a divine antenna. This vibration reveals the divine quality your soul carries into the world.</p></div>
+      <div class="num-detail-item"><h5>Gematria Total</h5><p>Raw name sum before reduction. Each letter carries the energy of its Hebrew counterpart on the Tree of Life.</p></div>
+    </div>
+    <p style="margin-top:1.25rem;font-size:0.72rem;color:var(--muted);font-style:italic">✦ Kabbalah system uses name only, not birth date. Try different name forms — your birth name, current name, spiritual name — each reveals a different aspect of your soul's vibration on the Tree of Life.</p>
+  `;
+  document.getElementById('knumResults').classList.add('show');
+  document.getElementById('knumResults').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function clearKNum(){document.getElementById('knumResults').classList.remove('show');}
+
+/* ══ CHINESE / LO SHU CALCULATOR ══ */
+const LO_SHU_POS=[[4,9,2],[3,5,7],[8,1,6]]; // classic magic square layout
+const CH_NUM={
+  1:{name:'Water · 水',sound:'yī',luck:'Career, flow, communication',avoid:'Stagnation, isolation',feng:'North direction, black/dark blue colors',desc:'Represents water, career, and life flow. 1 suggests independence and a pioneering spirit. In Feng Shui, the number 1 activates the North sector — career and life path luck.'},
+  2:{name:'Earth · 土',sound:'èr',luck:'Partnership, relationships, receptivity',avoid:'Conflict, loneliness',feng:'Southwest direction, earth tones, yellow',desc:'Represents receptivity, partnership and motherly love. The Southwest is activated — relationship and love luck. Number 2 brings harmonious partnerships and cooperative energy.'},
+  3:{name:'Wood · 木',sound:'sān',luck:'Growth, creativity, children',avoid:'Anger, impulsiveness',feng:'East direction, greens, tall plants',desc:'Represents growth, communication and new beginnings. 3 activates the East — family, health and growth sectors. It is associated with the eldest son and creative expansion.'},
+  4:{name:'Wood (Yin) · 木',sound:'sì',luck:'Education, patience, stability (but phonetically inauspicious)',avoid:'4 as address, floor, or phone ending — sounds like death (死)',feng:'Southeast direction, purple, wealth',desc:'⚠ INAUSPICIOUS in Chinese culture — sì sounds like sǐ (death). Many buildings skip the 4th floor entirely. The Southeast sector governs wealth but requires 4 to be paired with auspicious numbers like 8 (48 = easy to prosper, overrides the 4).'},
+  5:{name:'Earth (Central) · 土',sound:'wǔ',luck:'Change, center, transformation',avoid:'Instability, conflict — 5 Yellow is the most inauspicious annual flying star',feng:'Center, yellow, earth tones',desc:'The center number of the Lo Shu magic square. It carries powerful transformative energy — both the most fortunate (all roads lead to it) and most dangerous (5 Yellow flying star brings accidents, illness, loss). Avoid disturbing the center of your home with renovations in a 5-Yellow year.'},
+  6:{name:'Metal · 金',sound:'liù',luck:'Luck from heaven, mentors, helpful people',avoid:'Pride, rigidity',feng:'Northwest direction, white/gold/silver, round metal objects',desc:'Six sounds like "flow" (流 liú) and is associated with heaven luck. Activates the Northwest — helpful people (Nobleman luck) and international travel. 6, 7, 8 together are considered very auspicious combinations.'},
+  7:{name:'Metal (Yin) · 金',sound:'qī',luck:'Speech, creativity, joy, children',avoid:'Gossip, theft, violence (in Period 9 Feng Shui, 7 becomes negative)',feng:'West direction, white/gold, circular shapes',desc:'In Periods 7 and 8, the number 7 represented joy, creativity and romance. In the current Period 9, 7 becomes the "Broken Army" star — associated with robbery, mouth problems, and legal disputes. Feng Shui cures are needed if 7 is the annual or monthly star in an occupied sector.'},
+  8:{name:'Earth · 土',sound:'bā',luck:'MOST AUSPICIOUS — wealth, prosperity, abundance',avoid:'Nothing significant — 8 is universally auspicious',feng:'Northeast direction, yellow/beige, earth colors — activate with crystals',desc:'🌟 THE LUCKIEST NUMBER in Chinese numerology. Bā sounds like bā (发 fā = to prosper/wealth). Beijing Olympics opened on 08/08/2008 at 8:08 PM. The Northeast sector governs knowledge and self-cultivation. In Period 8 Feng Shui (2004–2024), 8 was the most powerful prosperity activator.'},
+  9:{name:'Fire · 火',sound:'jiǔ',luck:'Recognition, fame, future prosperity, longevity',avoid:'Overexpansion, haste',feng:'South direction, red/purple/pink, triangular shapes, candles, lights',desc:'9 sounds like jiǔ (久 = long-lasting, longevity). It is the highest single digit and represents completion and fulfillment. 9 is the number of the upcoming Period 9 (2024–2043) in Feng Shui — making it the most powerful prosperity and recognition number for the next 20 years.'}
+};
+
+function calcChinese(){
+  const day=parseInt(document.getElementById('cnum-day').value)||0;
+  const mon=parseInt(document.getElementById('cnum-month').value)||0;
+  const yr=parseInt(document.getElementById('cnum-year').value)||0;
+  if(!day||!mon||!yr){alert('Please enter your birth date.');return;}
+
+  // Extract all digits from DOB and build Lo Shu grid presence
+  const digits=String(day).padStart(2,'0')+String(mon).padStart(2,'0')+String(yr);
+  const count={};
+  for(let i=1;i<=9;i++) count[i]=0;
+  digits.split('').forEach(d=>{const n=parseInt(d);if(n>=1&&n<=9) count[n]++;});
+
+  // Lo Shu Grid render
+  const grid=LO_SHU_POS.map(row=>row.map(n=>{
+    const c=count[n];
+    const bg=c>0?'rgba(249,115,22,0.15)':'rgba(255,255,255,0.03)';
+    const col=c>0?'var(--gold)':'var(--muted)';
+    return `<div style="background:${bg};border:1px solid var(--border);border-radius:8px;padding:0.6rem;text-align:center;min-height:60px">
+      <div style="font-size:1.5rem;color:${col};font-family:'Cormorant Garamond',serif">${n}</div>
+      ${c>0?`<div style="font-size:0.6rem;color:var(--orange2)">×${c}</div>`:'<div style="font-size:0.6rem;color:var(--muted)">absent</div>'}
+    </div>`;
+  }).join('')).join('');
+
+  // Personal lucky numbers
+  const lifeNum=reduceNum(Array.from(digits).reduce((s,d)=>s+parseInt(d)||s,0));
+  const lifeData=CH_NUM[lifeNum]||CH_NUM[8];
+
+  // Missing numbers
+  const missing=Object.entries(count).filter(([k,v])=>v===0).map(([k])=>k);
+
+  document.getElementById('cnumDetail').innerHTML=`
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--gold);margin-bottom:1rem">Lo Shu Grid · 洛書</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;max-width:280px;margin-bottom:1.5rem">${grid}</div>
+    <div style="margin-bottom:1.5rem">
+      <div class="num-planet-badge">🀄 Life Number ${lifeNum} · ${lifeData.name}</div>
+      <p style="font-size:0.82rem;color:var(--muted);line-height:1.6;margin-top:0.5rem">${lifeData.desc}</p>
+    </div>
+    <div class="num-detail-grid" style="margin-bottom:1.5rem">
+      <div class="num-detail-item"><h5>🍀 Lucky Areas</h5><p>${lifeData.luck}</p></div>
+      <div class="num-detail-item"><h5>🏠 Feng Shui Activation</h5><p>${lifeData.feng}</p></div>
+      ${missing.length?`<div class="num-detail-item"><h5>⚠ Missing Numbers</h5><p>${missing.join(', ')} — these represent areas of life that need extra cultivation and attention.</p></div>`:'<div class="num-detail-item"><h5>✅ Grid Completeness</h5><p>All numbers 1–9 appear in your birth date — a fully expressed Lo Shu grid indicating balanced life energies.</p></div>'}
+      <div class="num-detail-item"><h5>🐉 Auspicious Combos</h5><p>8 × ${count[8]} (wealth) · 6 × ${count[6]} (heaven luck) · 9 × ${count[9]} (longevity)</p></div>
+    </div>
+    <p style="font-size:0.72rem;color:var(--muted);font-style:italic">✦ Chinese numerology evaluates individual digits for phonetic meaning, Lo Shu grid for personality through present/absent/repeated numbers, and Feng Shui for spatial activation. Period 9 (2024–2043): 9 and 1 are the prosperity numbers; 5 and 2 are the most inauspicious annual flying stars.</p>
+  `;
+  document.getElementById('cnumResults').classList.add('show');
+  document.getElementById('cnumResults').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ══ NUMEROLOGY DASHA / PERSONAL YEAR CALCULATOR ══ */
+const DASHA_DATA=[{},{
+  year:1,name:'New Beginnings',planet:'Sun',
+  theme:'A fresh 9-year cycle begins. This is your year to initiate, begin, and plant seeds for the next 9 years.',
+  do_this:'Start new projects, ventures, relationships, habits. Assert your identity. Take bold action.',
+  avoid:'Passivity, waiting, indecision. Do not let this year slip without initiating something significant.',
+  color:'#fbbf24',months:['Jan: Focus energy inward, review last year','Feb: Relationships tested; cooperate with others','Mar: Express yourself; be social and creative','Apr: Hard work and foundations — stay disciplined','May: Unexpected changes — embrace freedom','Jun: Home and family need attention; nurture','Jul: Rest, reflect, and seek inner wisdom','Aug: Business and financial opportunities peak','Sep: Completion and service — give back generously']
+},{
+  year:2,name:'Partnership & Patience',planet:'Moon',
+  theme:'A year of relationships, cooperation, and emotional depth. What you planted in Year 1 needs tending. Partnerships (personal and professional) are central.',
+  do_this:'Build relationships, cooperate, be patient, listen deeply, develop your intuition, work in teams.',
+  avoid:'Forcing results, impatience, isolation, confrontation. Do not make hasty decisions — this year rewards patience.',
+  color:'#e2e8f0',months:['Jan: Review and reflect before acting','Feb: Partnerships and collaborations are highlighted','Mar: Communication and social expansion','Apr: Work and health matters demand attention','May: Freedom and change bring opportunities','Jun: Home, family, responsibility — nurture loved ones','Jul: Introspection and spiritual growth','Aug: Financial and business opportunities','Sep: Completion, release, humanitarian service']
+},{
+  year:3,name:'Creative Expression',planet:'Jupiter',
+  theme:'A year of joy, creative expansion, and social flourishing. The seeds planted in Year 1 begin to sprout visibly. Self-expression is the theme — art, communication, travel.',
+  do_this:'Write, create, socialize, express yourself, take short trips, expand your network, develop artistic talents.',
+  avoid:'Scattering energy on too many projects. Focus is the challenge this year — choose depth over breadth.',
+  color:'#fde68a',months:['Jan: New creative projects begin with enthusiasm','Feb: Relationships and partnerships support growth','Mar: Social events and networking opportunities peak','Apr: Ground creative ideas into practical plans','May: Unexpected travel or communication opportunities','Jun: Home beautification; family celebrations','Jul: Quiet reflection strengthens creative vision','Aug: Creative projects produce financial results','Sep: Completing creative cycles; preparing for stability next year']
+},{
+  year:4,name:'Foundation & Hard Work',planet:'Rahu',
+  theme:'A year of building, organizing, and hard work. The fun of Year 3 gives way to the demands of creating solid foundations. What you build now lasts for years.',
+  do_this:'Organize your life, work diligently, attend to health, establish routines, deal with property matters.',
+  avoid:'Shortcuts, laziness, impulsive decisions. This is not a year for gambling — patience and steady effort are rewarded.',
+  color:'#86efac',months:[]
+},{
+  year:5,name:'Freedom & Change',planet:'Mercury',
+  theme:'A year of dramatic change, freedom, travel, and unexpected developments. After the hard work of Year 4, Year 5 brings liberation — often through unexpected events that break old structures.',
+  do_this:'Embrace change, travel, try new things, expand through freedom, network widely, adapt quickly.',
+  avoid:'Resisting change, addiction (5 is the temptation year), promiscuity, over-commitment to anything that limits freedom.',
+  color:'#6ee7b7',months:[]
+},{
+  year:6,name:'Love, Home & Responsibility',planet:'Venus',
+  theme:'A year centered on love, family, home, service, and responsibility. Relationships deepen. Marriage, children, and family matters are highlighted.',
+  do_this:'Nurture relationships, beautify your home, serve others, attend to family responsibilities, pursue creative arts.',
+  avoid:'Perfectionism, over-giving, controlling behavior. Set healthy boundaries — this year can bring burnout through excessive service.',
+  color:'#f9a8d4',months:[]
+},{
+  year:7,name:'Introspection & Inner Growth',planet:'Ketu',
+  theme:'A year of profound inner development, spiritual seeking, and analytical depth. The outer world recedes; the inner world expands. This is not a year for material ambition.',
+  do_this:'Study, meditate, rest, do spiritual practices, research deeply, spend time in nature, work on inner healing.',
+  avoid:'Forcing material results, rushing, superficiality, neglecting your spiritual life. Do not start major ventures this year.',
+  color:'#c084fc',months:[]
+},{
+  year:8,name:'Power, Achievement & Harvest',planet:'Saturn',
+  theme:'A year of karmic harvest. What you have worked toward since Year 1 now comes to fruition. Business, finance, career advancement, and recognition are all activated — if the groundwork was laid.',
+  do_this:'Pursue ambitious goals, make financial decisions, seek authority and recognition, take on leadership roles, invest wisely.',
+  avoid:'Ethical shortcuts, greed, over-working to the detriment of health and relationships. Karma delivers exactly what was earned.',
+  color:'#94a3b8',months:[]
+},{
+  year:9,name:'Completion & Universal Love',planet:'Mars',
+  theme:'The final year of the 9-year cycle. A time of completion, release, letting go, and humanitarian service. Clear the deck for the new Year 1 cycle that begins next year.',
+  do_this:'Complete unfinished projects, release what no longer serves, forgive, travel broadly, serve others generously, give back.',
+  avoid:'Starting major new ventures (save them for Year 1), clinging to what must end, selfish pursuits. What you hold on to this year will be lost anyway.',
+  color:'#fca5a5',months:[]
+}];
+
+function calcNumDasha(){
+  const day=parseInt(document.getElementById('dnum-day').value)||0;
+  const mon=parseInt(document.getElementById('dnum-month').value)||0;
+  const byr=parseInt(document.getElementById('dnum-byear').value)||0;
+  const yr=parseInt(document.getElementById('dnum-year').value)||new Date().getFullYear();
+  if(!day||!mon||!byr){alert('Please enter your birth date.');return;}
+
+  const personalYear=masterReduce(reduceNum(day)+reduceNum(mon)+reduceNum(yr));
+  const universalYear=masterReduce(reduceNum(yr));
+  const personalMonth=masterReduce(reduceNum(personalYear)+reduceNum(new Date().getMonth()+1));
+  const personalDay=masterReduce(reduceNum(personalYear)+reduceNum(personalMonth)+reduceNum(new Date().getDate()));
+
+  // 9-year cycle table
+  const startCycle=yr-((yr-byr)%9)-((yr-byr)%9===0?9:0);
+  const cycleRows=Array.from({length:9},(_,i)=>{
+    const cyear=startCycle+i+1;
+    const pyr=masterReduce(reduceNum(day)+reduceNum(mon)+reduceNum(cyear));
+    const d=DASHA_DATA[reduceNum(pyr)||1]||DASHA_DATA[1];
+    const isNow=cyear===yr;
+    return `<tr style="${isNow?'background:rgba(249,115,22,0.1);border-left:3px solid var(--orange)':''}">
+      <td style="padding:0.5rem 0.75rem;font-size:0.82rem;font-weight:${isNow?'600':'400'};color:${isNow?'var(--orange2)':'var(--text)'}">${cyear}${isNow?' ◀ Now':''}</td>
+      <td style="padding:0.5rem 0.75rem;font-size:0.82rem"><span style="color:${d.color};font-weight:600">Year ${reduceNum(pyr)}</span></td>
+      <td style="padding:0.5rem 0.75rem;font-size:0.8rem;color:var(--muted)">${d.name||''}</td>
+      <td style="padding:0.5rem 0.75rem;font-size:0.75rem;color:var(--muted)">${d.planet||''}</td>
+    </tr>`;
+  }).join('');
+
+  const pd=DASHA_DATA[reduceNum(personalYear)||1]||DASHA_DATA[1];
+
+  document.getElementById('dnumDetail').innerHTML=`
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.5rem">
+      <div class="num-card" style="border-top:3px solid ${pd.color};text-align:center">
+        <div class="num-card-number" style="color:${pd.color}">${personalYear}</div>
+        <div class="num-card-label">📅 Personal Year ${yr}</div>
+        <div class="num-card-name">${pd.name}</div>
+      </div>
+      <div class="num-card" style="border-top:3px solid #818cf8;text-align:center">
+        <div class="num-card-number" style="color:#818cf8">${universalYear}</div>
+        <div class="num-card-label">🌍 Universal Year ${yr}</div>
+        <div class="num-card-name">Global collective energy</div>
+      </div>
+      <div class="num-card" style="border-top:3px solid #6ee7b7;text-align:center">
+        <div class="num-card-number" style="color:#6ee7b7">${personalMonth}</div>
+        <div class="num-card-label">🗓 Personal Month</div>
+        <div class="num-card-name">Current month energy</div>
+      </div>
+      <div class="num-card" style="border-top:3px solid #fca5a5;text-align:center">
+        <div class="num-card-number" style="color:#fca5a5">${personalDay}</div>
+        <div class="num-card-label">☀ Personal Day</div>
+        <div class="num-card-name">Today's energy</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1.5rem">
+      <div class="num-planet-badge" style="margin-bottom:0.75rem">Personal Year ${personalYear} · ${pd.planet} Energy · ${pd.name}</div>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1rem">${pd.theme}</p>
+      <div class="num-detail-grid">
+        <div class="num-detail-item"><h5>✅ This Year: Do This</h5><p>${pd.do_this}</p></div>
+        <div class="num-detail-item"><h5>⛔ This Year: Avoid</h5><p>${pd.avoid}</p></div>
+      </div>
+    </div>
+    <div style="margin-bottom:1.5rem">
+      <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.75rem">Your 9-Year Numerology Dasha Cycle</div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:0.8rem">
+          <thead><tr style="border-bottom:1px solid var(--border)">
+            <th style="padding:0.4rem 0.75rem;text-align:left;color:var(--muted);font-weight:400;font-size:0.68rem;text-transform:uppercase">Year</th>
+            <th style="padding:0.4rem 0.75rem;text-align:left;color:var(--muted);font-weight:400;font-size:0.68rem;text-transform:uppercase">Personal Year</th>
+            <th style="padding:0.4rem 0.75rem;text-align:left;color:var(--muted);font-weight:400;font-size:0.68rem;text-transform:uppercase">Theme</th>
+            <th style="padding:0.4rem 0.75rem;text-align:left;color:var(--muted);font-weight:400;font-size:0.68rem;text-transform:uppercase">Planet</th>
+          </tr></thead>
+          <tbody>${cycleRows}</tbody>
+        </table>
+      </div>
+    </div>
+    <p style="font-size:0.72rem;color:var(--muted);font-style:italic">✦ Personal Year = Birth Day + Birth Month + Current Year, all reduced. Universal Year = current calendar year reduced. Personal Month = Personal Year + Current Month. The 9-year Dasha cycle in numerology mirrors the Vimshottari Dasha in Vedic astrology — each year activates a specific planetary energy that colors all events within it.</p>
+  `;
+  document.getElementById('dnumResults').classList.add('show');
+  document.getElementById('dnumResults').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ═══════════════════════════════════════════════════════
+   GEM AVOIDANCE — BY ASCENDANT DATA
+   ═══════════════════════════════════════════════════════ */
+function clearCNum(){document.getElementById('cnumResults').classList.remove('show');}
+function clearDNum(){document.getElementById('dnumResults').classList.remove('show');}
+
+const GA_ASC_DATA = [
+  {
+    sign: 'Aries (Mesha)', lord: 'Mars', element: '🔴',
+    wear: ['Red Coral (Mars)', 'Yellow Sapphire (Jupiter 9L)', 'Ruby (Sun 5L)'],
+    avoid_danger: ['Diamond (Venus — 2L/7L)', 'Blue Sapphire (Saturn — 10L/11L — caution)', 'Emerald (Mercury — 3L/6L — 6th lord)'],
+    avoid_caution: ['Hessonite (Rahu — 8th matters)', 'Cat\'s Eye (Ketu — 12th matters)'],
+    note: 'Mercury rules the 6th for Aries — Emerald is to be strictly avoided. Venus rules 7th (Maraka) — Diamond requires evaluation.'
+  },
+  {
+    sign: 'Taurus (Vrishabha)', lord: 'Venus', element: '🟢',
+    wear: ['Diamond / White Sapphire (Venus)', 'Emerald (Mercury — 2L/5L)'],
+    avoid_danger: ['Red Coral (Mars — 7L/12L)', 'Ruby (Sun — 4L)', 'Blue Sapphire (Saturn — 9L/10L — caution; test first)'],
+    avoid_caution: ['Yellow Sapphire (Jupiter — 8L/11L — 8th lord)'],
+    note: 'Jupiter rules the 8th house for Taurus — Yellow Sapphire must be avoided unless Jupiter also gives Raja Yoga effects.'
+  },
+  {
+    sign: 'Gemini (Mithuna)', lord: 'Mercury', element: '💚',
+    wear: ['Emerald (Mercury)', 'Diamond / White Sapphire (Venus — 5L/12L — 5th is key)', 'Yellow Sapphire (Jupiter — 7L/10L — Kendradhipati)'],
+    avoid_danger: ['Red Coral (Mars — 6L/11L — 6th lord)', 'Ruby (Sun — 3L)'],
+    avoid_caution: ['Blue Sapphire (Saturn — 8L/9L)', 'Pearl (Moon — 2L — Maraka lord)'],
+    note: 'Mars rules the 6th house for Gemini — Red Coral is strictly prohibited. Saturn rules the 8th — Blue Sapphire requires great caution.'
+  },
+  {
+    sign: 'Cancer (Karka)', lord: 'Moon', element: '⚪',
+    wear: ['Pearl (Moon)', 'Red Coral (Mars — 5L/10L)', 'Yellow Sapphire (Jupiter — 6L — caution; also 9L)'],
+    avoid_danger: ['Blue Sapphire (Saturn — 7L/8L — dual Maraka+8th)', 'Diamond (Venus — 4L/11L)', 'Emerald (Mercury — 12L)'],
+    avoid_caution: ['Ruby (Sun — 2L — Maraka lord)', 'Hessonite (Rahu)'],
+    note: 'Saturn rules both the 7th (Maraka) and 8th (dustha) for Cancer — Blue Sapphire is among the most dangerous gems for this Lagna. Mercury rules 12th — Emerald causes losses.'
+  },
+  {
+    sign: 'Leo (Simha)', lord: 'Sun', element: '🟡',
+    wear: ['Ruby (Sun)', 'Red Coral (Mars — 4L/9L)', 'Yellow Sapphire (Jupiter — 5L/8L — 5th is key)'],
+    avoid_danger: ['Blue Sapphire (Saturn — 6L/7L — 6th lord)', 'Diamond (Venus — 3L/10L)', 'Hessonite (Rahu — 6th/12th matters)'],
+    avoid_caution: ['Emerald (Mercury — 2L/11L — Maraka)', 'Cat\'s Eye (Ketu)'],
+    note: 'Saturn rules the 6th house for Leo — Blue Sapphire is strictly prohibited. Venus rules 3rd (upachaya) and 10th — Diamond is a caution gem.'
+  },
+  {
+    sign: 'Virgo (Kanya)', lord: 'Mercury', element: '💚',
+    wear: ['Emerald (Mercury)', 'Diamond (Venus — 2L/9L)', 'Blue Sapphire (Saturn — 5L/6L — 5th is powerful)'],
+    avoid_danger: ['Red Coral (Mars — 3L/8L — 8th lord)', 'Ruby (Sun — 12L)', 'Pearl (Moon — 11L)'],
+    avoid_caution: ['Yellow Sapphire (Jupiter — 4L/7L — Kendradhipati — neutral)', 'Hessonite (Rahu)'],
+    note: 'Mars rules the 8th for Virgo — Red Coral is strictly avoided. The Sun rules the 12th — Ruby causes losses for Virgo Lagna.'
+  },
+  {
+    sign: 'Libra (Tula)', lord: 'Venus', element: '💙',
+    wear: ['Diamond / White Sapphire (Venus)', 'Blue Sapphire (Saturn — 4L/5L)', 'Emerald (Mercury — 9L/12L — 9th is powerful)'],
+    avoid_danger: ['Red Coral (Mars — 2L/7L — Maraka lord)', 'Ruby (Sun — 11L)', 'Yellow Sapphire (Jupiter — 3L/6L — 6th lord)'],
+    avoid_caution: ['Pearl (Moon — 10L — Kendradhipati)', 'Cat\'s Eye (Ketu)'],
+    note: 'Jupiter rules the 6th for Libra — Yellow Sapphire is to be avoided. Mars rules both the 2nd (Maraka) and 7th (Maraka) — Red Coral is prohibited.'
+  },
+  {
+    sign: 'Scorpio (Vrishchika)', lord: 'Mars', element: '🔴',
+    wear: ['Red Coral (Mars)', 'Yellow Sapphire (Jupiter — 2L/5L)', 'Pearl (Moon — 9L)'],
+    avoid_danger: ['Emerald (Mercury — 8L/11L — 8th lord)', 'Diamond (Venus — 7L/12L — Maraka+12th)'],
+    avoid_caution: ['Blue Sapphire (Saturn — 3L/4L — mixed results)', 'Ruby (Sun — 10L — Kendradhipati — test)'],
+    note: 'Mercury rules the 8th for Scorpio — Emerald is strictly avoided. Venus rules the 7th (Maraka) and 12th — Diamond causes losses and marital troubles.'
+  },
+  {
+    sign: 'Sagittarius (Dhanu)', lord: 'Jupiter', element: '🟡',
+    wear: ['Yellow Sapphire (Jupiter)', 'Ruby (Sun — 9L)', 'Red Coral (Mars — 5L/12L — 5th is key)'],
+    avoid_danger: ['Emerald (Mercury — 7L/10L — Kendradhipati — caution)', 'Diamond (Venus — 6L/11L — 6th lord)'],
+    avoid_caution: ['Blue Sapphire (Saturn — 2L/3L — Maraka lord)', 'Hessonite (Rahu)'],
+    note: 'Venus rules the 6th for Sagittarius — Diamond is strictly prohibited. Saturn rules the 2nd (Maraka) — Blue Sapphire requires great caution.'
+  },
+  {
+    sign: 'Capricorn (Makara)', lord: 'Saturn', element: '⚫',
+    wear: ['Blue Sapphire (Saturn)', 'Emerald (Mercury — 6L/9L — 9th is key)', 'Diamond (Venus — 5L/10L)'],
+    avoid_danger: ['Red Coral (Mars — 4L/11L — 11th lord caution)', 'Pearl (Moon — 7L — Maraka)', 'Ruby (Sun — 8L — 8th lord)'],
+    avoid_caution: ['Yellow Sapphire (Jupiter — 3L/12L — 12th lord)', 'Hessonite (Rahu — 2nd/9th)'],
+    note: 'The Sun rules the 8th for Capricorn — Ruby is strictly avoided. Moon rules 7th (Maraka) — Pearl requires evaluation. Jupiter rules 12th — Yellow Sapphire causes losses.'
+  },
+  {
+    sign: 'Aquarius (Kumbha)', lord: 'Saturn', element: '⚫',
+    wear: ['Blue Sapphire (Saturn)', 'Emerald (Mercury — 5L/8L — 5th is key)', 'Diamond (Venus — 4L/9L)'],
+    avoid_danger: ['Ruby (Sun — 7L — Maraka lord)', 'Red Coral (Mars — 3L/10L)', 'Pearl (Moon — 6L — 6th lord)'],
+    avoid_caution: ['Yellow Sapphire (Jupiter — 2L/11L — Maraka)', 'Cat\'s Eye (Ketu)'],
+    note: 'Moon rules the 6th for Aquarius — Pearl is strictly prohibited. The Sun rules the 7th (Maraka) — Ruby is dangerous. This is reversed from common advice — always consult a Jyotishi.'
+  },
+  {
+    sign: 'Pisces (Meena)', lord: 'Jupiter', element: '🌊',
+    wear: ['Yellow Sapphire (Jupiter)', 'Red Coral (Mars — 2L/9L)', 'Pearl (Moon — 5L)'],
+    avoid_danger: ['Emerald (Mercury — 4L/7L — Maraka lord)', 'Diamond (Venus — 3L/8L — 8th lord)'],
+    avoid_caution: ['Blue Sapphire (Saturn — 11L/12L — 12th lord)', 'Ruby (Sun — 6L — 6th lord)'],
+    note: 'Venus rules the 8th for Pisces — Diamond is strictly avoided. Mercury rules 7th (Maraka) — Emerald causes marital and legal troubles. Sun rules 6th — Ruby is prohibited.'
+  }
+];
+
+function gaShowPanel(key, el) {
+  document.querySelectorAll('.ga-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ga-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('ga-' + key).classList.add('active');
+  if (el) el.classList.add('active');
+
+  // Build ascendant grid on demand
+  if (key === 'byascendant') {
+    const grid = document.getElementById('gaAscGrid');
+    if (!grid.innerHTML.trim()) {
+      grid.innerHTML = GA_ASC_DATA.map(asc => `
+        <div class="ga-asc-card">
+          <h4>${asc.element} ${asc.sign} <span class="ga-sign-badge">Lord: ${asc.lord}</span></h4>
+          <div class="ga-row">
+            <div class="ga-row-label">✅ Generally Safe to Wear</div>
+            <div class="ga-pill-group">${asc.wear.map(g=>`<span class="ga-pill">${g}</span>`).join('')}</div>
+          </div>
+          <div class="ga-row">
+            <div class="ga-row-label">⛔ Strictly Avoid</div>
+            <div class="ga-pill-group">${asc.avoid_danger.map(g=>`<span class="ga-pill danger">${g}</span>`).join('')}</div>
+          </div>
+          <div class="ga-row">
+            <div class="ga-row-label">⚠ Use With Caution</div>
+            <div class="ga-pill-group">${asc.avoid_caution.map(g=>`<span class="ga-pill caution">${g}</span>`).join('')}</div>
+          </div>
+          <p style="font-size:0.68rem;color:var(--muted);margin-top:0.6rem;line-height:1.5;border-top:1px solid var(--border);padding-top:0.5rem">ℹ ${asc.note}</p>
+        </div>
+      `).join('');
+    }
+  }
+}
+
 </script>
 </body>
 </html>
