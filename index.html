@@ -1089,11 +1089,12 @@
 
   /* North Indian Kundli in results */
   .kundli-result {
-    display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr);
+    display: block;
     width: 100%; aspect-ratio: 1;
     border: 1px solid rgba(232,184,109,0.2);
     border-radius: 6px; overflow: hidden;
   }
+  .kundli-result .kundli-svg { display: block; width: 100%; height: 100%; font-family: 'DM Sans', system-ui, sans-serif; }
   .kr-cell {
     border: 1px solid rgba(232,184,109,0.1);
     background: #0e0f12;
@@ -7734,9 +7735,9 @@ function toJD(y, m, d, h=12) {
   return Math.floor(365.25*(y+4716)) + Math.floor(30.6001*(m+1)) + d + B - 1524.5 + h/24;
 }
 
-// ─── Mean Planetary Longitudes (tropical, degrees) ─────
-// Simplified mean elements based on VSOP87 truncated series
-// Accurate to ~1-2° for inner planets, ~0.5° for outer
+// ─── Planetary Longitudes (tropical, degrees) ──────────
+// Sun and Moon: Meeus series. Mercury–Saturn: true geocentric positions
+// from JPL Keplerian elements. Rahu/Ketu: mean node.
 function tropicalLon(planetName, jd) {
   const T = (jd - 2451545.0) / 36525; // Julian centuries from J2000
   let L = 0;
@@ -7831,19 +7832,12 @@ function tropicalLon(planetName, jd) {
       break;
     }
     case 'Mercury':
-      L = 252.2509 + 149472.6746*T - 0.00053408*T*T;
-      break;
     case 'Venus':
-      L = 181.9798 + 58517.8156*T + 0.00031014*T*T;
-      break;
     case 'Mars':
-      L = 355.4330 + 19140.2993*T + 0.00026405*T*T;
-      break;
     case 'Jupiter':
-      L = 34.3515 + 3034.9057*T - 0.0008501*T*T;
-      break;
     case 'Saturn':
-      L = 50.0775 + 1222.1138*T + 0.00021004*T*T;
+      // True geocentric longitude (see geocentricPlanetLon below)
+      L = geocentricPlanetLon(planetName, T);
       break;
     case 'Rahu':
       // Mean ascending node of Moon (Rahu)
@@ -7854,6 +7848,64 @@ function tropicalLon(planetName, jd) {
       break;
   }
   return ((L % 360) + 360) % 360;
+}
+
+// ─── Geocentric planet positions ───────────────────────
+// Keplerian elements and rates per Julian century from JPL
+// (E.M. Standish, "Keplerian Elements for Approximate Positions of the
+// Major Planets", valid 1800–2050). Heliocentric positions of the planet
+// and the Earth are found by solving Kepler's equation; their difference
+// gives the position as seen from Earth, which is what a horoscope uses.
+// Order: a (AU), e, I, L, long. perihelion, long. node (degrees).
+const ORBITAL_ELEMENTS = {
+  Mercury: [[0.38709927, 0.20563593, 7.00497902, 252.25032350,  77.45779628,  48.33076593],
+            [0.00000037, 0.00001906,-0.00594749, 149472.67411175, 0.16047689, -0.12534081]],
+  Venus:   [[0.72333566, 0.00677672, 3.39467605, 181.97909950, 131.60246718,  76.67984255],
+            [0.00000390,-0.00004107,-0.00078890, 58517.81538729,  0.00268329, -0.27769418]],
+  Earth:   [[1.00000261, 0.01671123,-0.00001531, 100.46457166, 102.93768193,   0.0],
+            [0.00000562,-0.00004392,-0.01294668, 35999.37244981,  0.32327364,   0.0]],
+  Mars:    [[1.52371034, 0.09339410, 1.84969142,  -4.55343205, -23.94362959,  49.55953891],
+            [0.00001847, 0.00007882,-0.00813131, 19140.30268499,  0.44441088, -0.29257343]],
+  Jupiter: [[5.20288700, 0.04838624, 1.30439695,  34.39644051,  14.72847983, 100.47390909],
+            [-0.00011607,-0.00013253,-0.00183714, 3034.74612775,  0.21252668,  0.20469106]],
+  Saturn:  [[9.53667594, 0.05386179, 2.48599187,  49.95424423,  92.59887831, 113.66242448],
+            [-0.00125060,-0.00050991, 0.00193609, 1222.49362201, -0.54179478, -0.28867794]],
+};
+function heliocentricXYZ(name, T) {
+  const [el, rate] = ORBITAL_ELEMENTS[name];
+  const d2r = Math.PI / 180;
+  const a = el[0] + rate[0]*T, e = el[1] + rate[1]*T;
+  const I = (el[2] + rate[2]*T) * d2r;
+  const L = el[3] + rate[3]*T, peri = el[4] + rate[4]*T, node = el[5] + rate[5]*T;
+  const w = (peri - node) * d2r, O = node * d2r;
+  let M = ((L - peri) % 360 + 540) % 360 - 180;   // mean anomaly, -180..180
+  M *= d2r;
+  let E = M + e * Math.sin(M);
+  for (let i = 0; i < 10; i++) {
+    const dE = (E - e*Math.sin(E) - M) / (1 - e*Math.cos(E));
+    E -= dE;
+    if (Math.abs(dE) < 1e-12) break;
+  }
+  const xp = a * (Math.cos(E) - e);
+  const yp = a * Math.sqrt(1 - e*e) * Math.sin(E);
+  const cw = Math.cos(w), sw = Math.sin(w), cO = Math.cos(O), sO = Math.sin(O), cI = Math.cos(I), sI = Math.sin(I);
+  return {
+    x: (cw*cO - sw*sO*cI)*xp + (-sw*cO - cw*sO*cI)*yp,
+    y: (cw*sO + sw*cO*cI)*xp + (-sw*sO + cw*cO*cI)*yp,
+    z: (sw*sI)*xp + (cw*sI)*yp,
+  };
+}
+function geocentricPlanetLon(name, T) {
+  const earth = heliocentricXYZ('Earth', T);
+  // Light-time: we see the planet where it was when the light left it
+  let p = heliocentricXYZ(name, T);
+  for (let i = 0; i < 2; i++) {
+    const dist = Math.hypot(p.x - earth.x, p.y - earth.y, p.z - earth.z);
+    p = heliocentricXYZ(name, T - dist * 0.0057755183 / 36525); // AU → days → centuries
+  }
+  const lonJ2000 = Math.atan2(p.y - earth.y, p.x - earth.x) * 180 / Math.PI;
+  // Elements are referred to the J2000 equinox; precess to the equinox of date
+  return lonJ2000 + 1.3969713*T + 0.0003086*T*T;
 }
 
 // ─── Lahiri Ayanamsha (degrees) ────────────────────────
@@ -8025,16 +8077,22 @@ function goStep(n) {
 
 // ─── Main chart generation ──────────────────────────────
 function generateChart() {
+  // A value of 0 is valid (midnight, UTC, the equator), so only fall back
+  // to a default when the field is empty or not a number.
+  const num = (id, parse, def) => {
+    const v = parse(document.getElementById(id).value);
+    return Number.isFinite(v) ? v : def;
+  };
   const name  = document.getElementById('f-name').value.trim() || 'Seeker';
-  const day   = parseInt(document.getElementById('f-day').value)   || 1;
-  const month = parseInt(document.getElementById('f-month').value) || 6;
-  const year  = parseInt(document.getElementById('f-year').value)  || 1990;
-  const hour  = parseInt(document.getElementById('f-hour').value)  || 6;
-  const min   = parseInt(document.getElementById('f-min').value)   || 0;
-  const tz    = parseFloat(document.getElementById('f-tz').value)  || 5.5;
+  const day   = num('f-day',   parseInt,   1);
+  const month = num('f-month', parseInt,   6);
+  const year  = num('f-year',  parseInt,   1990);
+  const hour  = num('f-hour',  parseInt,   6);
+  const min   = num('f-min',   parseInt,   0);
+  const tz    = num('f-tz',    parseFloat, 5.5);
   const city  = document.getElementById('f-city').value.trim()     || '—';
-  const lat   = parseFloat(document.getElementById('f-lat').value) || 25.32;
-  const lng   = parseFloat(document.getElementById('f-lng').value) || 83.0;
+  const lat   = num('f-lat',   parseFloat, 25.32);
+  const lng   = num('f-lng',   parseFloat, 83.0);
   const transitDateStr = document.getElementById('f-transit-date').value;
 
   // Julian Day for birth (convert to UTC)
@@ -8203,36 +8261,120 @@ function updateTransitLabel(tDate) {
 
 // ─── North Indian Kundli grid ──────────────────────────
 function renderKundli(s) {
-  const { natalPlanets, lagnaSignIdx } = s;
-  // Anti-clockwise: top row [3,2,1,12], left col [4,5], right col [11,10], bottom [6,7,8,9]
-  const houseOrder = [3,2,1,12, 4,11, 5,10, 6,7,8,9];
-  // Map house → planets
-  const hMap = {};
-  for(let i=1;i<=12;i++) hMap[i]=[];
-  natalPlanets.forEach(p => hMap[p.house].push(p));
-
   const el = document.getElementById('kundliResult');
-  el.innerHTML = '';
-  houseOrder.forEach((hNum, idx) => {
-    const signIdx = (lagnaSignIdx + hNum - 1) % 12;
-    const sign = SIGNS[signIdx];
-    const planetsHere = hMap[hNum];
-    const cell = document.createElement('div');
-    cell.className = 'kr-cell';
-    cell.title = `House ${hNum} · ${sign.en} (${sign.sa})`;
-    cell.innerHTML = `<span class="kr-no">${hNum}</span>
-      <span class="kr-sign">${sign.sym}</span>
-      ${planetsHere.length ? `<span class="kr-planets">${planetsHere.map(p=>`<span style="color:${p.color}">${p.sym}</span>`).join('')}</span>` : ''}`;
-    el.appendChild(cell);
-    if(idx===4) { // inject center
-      const center = document.createElement('div');
-      center.className='kr-center';
-      center.style.gridColumn='2/4'; center.style.gridRow='2/4';
-      center.innerHTML=`<p class="kr-center-name">${s.name}</p>
-        <p class="kr-center-info">${s.dob.day}/${s.dob.month}/${s.dob.year}<br>${s.city}</p>`;
-      el.appendChild(center);
+  const styleSel = document.getElementById('f-style');
+  const style = styleSel && styleSel.value === 'south' ? 'south' : 'north';
+  el.innerHTML = style === 'south' ? kundliSouthSVG(s) : kundliNorthSVG(s);
+  const title = el.closest('.wheel-wrap') && el.closest('.wheel-wrap').querySelector('.wheel-title');
+  if (title) title.textContent = (style === 'south' ? 'South' : 'North') + ' Indian Kundli (D1) · Lagna ' + SIGNS[s.lagnaSignIdx].sa;
+}
+
+const KUNDLI_ABBR = { Sun:'Su', Moon:'Mo', Mars:'Ma', Mercury:'Me', Jupiter:'Ju', Venus:'Ve', Saturn:'Sa', Rahu:'Ra', Ketu:'Ke' };
+const kundliEsc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+// One planet as an SVG <tspan>: "Ju 14°" with an R for retrograde (not for the nodes)
+function kundliPlanetSpan(p) {
+  const retro = p.retro && p.name !== 'Rahu' && p.name !== 'Ketu';
+  return `<tspan fill="${p.color}"><title>${kundliEsc(p.name)} ${p.degInSign.toFixed(2)}° ${kundliEsc(SIGNS[p.signIdx].en)}${retro ? ' (retrograde)' : ''}</title>${KUNDLI_ABBR[p.name]}${retro ? '℞' : ''} ${Math.floor(p.degInSign)}°</tspan>`;
+}
+
+// Stack items (strings of tspans) into centred lines around (cx, cy)
+function kundliLines(items, cx, cy, perLine, size) {
+  const lines = [];
+  for (let i = 0; i < items.length; i += perLine) lines.push(items.slice(i, i + perLine));
+  const lh = size * 1.25;
+  let y = cy - ((lines.length - 1) * lh) / 2;
+  return lines.map((ln) => {
+    const t = `<text x="${cx}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${size}" font-weight="500">${ln.join('<tspan>  </tspan>')}</text>`;
+    y += lh;
+    return t;
+  }).join('');
+}
+
+function kundliHouseItems(s, house) {
+  const items = s.natalPlanets.filter((p) => p.house === house).map(kundliPlanetSpan);
+  if (house === 1) {
+    items.unshift(`<tspan fill="#fde68a" font-weight="700"><title>Ascendant ${(s.ascSid % 30).toFixed(2)}° ${kundliEsc(SIGNS[s.lagnaSignIdx].en)}</title>Asc ${Math.floor(s.ascSid % 30)}°</tspan>`);
+  }
+  return items;
+}
+
+/* North Indian: houses are fixed, signs move. House 1 (Lagna) is always the
+   top-centre diamond and the houses run anti-clockwise from it. Each house
+   shows its rashi number (1 = Mesha … 12 = Meena). */
+function kundliNorthSVG(s) {
+  const W = 400, gold = '#e8b86d';
+  // polygon, planet-text centre, sign-number position, planets per line
+  const H = {
+    1:  { pts:'200,0 300,100 200,200 100,100', c:[200,92],  n:[200,182], per:3 },
+    2:  { pts:'0,0 200,0 100,100',             c:[100,30],  n:[100,74],  per:2 },
+    3:  { pts:'0,0 100,100 0,200',             c:[34,100],  n:[74,100],  per:1 },
+    4:  { pts:'0,200 100,100 200,200 100,300', c:[92,200],  n:[182,200], per:2 },
+    5:  { pts:'0,200 100,300 0,400',           c:[34,300],  n:[74,300],  per:1 },
+    6:  { pts:'0,400 100,300 200,400',         c:[100,370], n:[100,326], per:2 },
+    7:  { pts:'200,400 100,300 200,200 300,300', c:[200,308], n:[200,218], per:3 },
+    8:  { pts:'200,400 300,300 400,400',       c:[300,370], n:[300,326], per:2 },
+    9:  { pts:'400,400 300,300 400,200',       c:[366,300], n:[326,300], per:1 },
+    10: { pts:'400,200 300,300 200,200 300,100', c:[308,200], n:[218,200], per:2 },
+    11: { pts:'400,200 300,100 400,0',         c:[366,100], n:[326,100], per:1 },
+    12: { pts:'400,0 300,100 200,0',           c:[300,30],  n:[300,74],  per:2 },
+  };
+  let svg = `<svg class="kundli-svg" viewBox="0 0 ${W} ${W}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="North Indian birth chart, Lagna ${kundliEsc(SIGNS[s.lagnaSignIdx].en)}">`;
+  svg += `<rect x="0" y="0" width="${W}" height="${W}" fill="#0e0f12"/>`;
+  for (let h = 1; h <= 12; h++) {
+    const signIdx = (s.lagnaSignIdx + h - 1) % 12;
+    const isLagna = h === 1;
+    svg += `<polygon points="${H[h].pts}" fill="${isLagna ? 'rgba(232,184,109,0.14)' : 'transparent'}" stroke="rgba(232,184,109,0.35)" stroke-width="1.2"><title>House ${h} · ${kundliEsc(SIGNS[signIdx].en)} (${kundliEsc(SIGNS[signIdx].sa)})</title></polygon>`;
+  }
+  // Lagna diamond outlined on top so its edge is never hidden
+  svg += `<polygon points="${H[1].pts}" fill="none" stroke="${gold}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  svg += `<rect x="1" y="1" width="${W - 2}" height="${W - 2}" fill="none" stroke="rgba(232,184,109,0.55)" stroke-width="2"/>`;
+  for (let h = 1; h <= 12; h++) {
+    const signIdx = (s.lagnaSignIdx + h - 1) % 12;
+    const [nx, ny] = H[h].n;
+    svg += `<text x="${nx}" y="${ny}" text-anchor="middle" dominant-baseline="middle" font-size="${h === 1 ? 15 : 12}" font-weight="${h === 1 ? 700 : 500}" fill="${h === 1 ? gold : 'rgba(232,184,109,0.6)'}">${signIdx + 1}</text>`;
+    const items = kundliHouseItems(s, h);
+    if (items.length) svg += kundliLines(items, H[h].c[0], H[h].c[1], H[h].per, items.length > 4 ? 10.5 : 12);
+  }
+  svg += `<text x="200" y="146" text-anchor="middle" font-size="10" letter-spacing="1.5" fill="${gold}" opacity="0.85">LAGNA · लग्न</text>`;
+  svg += `</svg>`;
+  return svg;
+}
+
+/* South Indian: signs are fixed (Meena top-left, then clockwise), houses move.
+   The Lagna sign is shaded and marked with a diagonal and "Asc". */
+function kundliSouthSVG(s) {
+  const W = 400, c = 100, gold = '#e8b86d';
+  const pos = { 11:[0,0], 0:[1,0], 1:[2,0], 2:[3,0], 3:[3,1], 4:[3,2], 5:[3,3], 6:[2,3], 7:[1,3], 8:[0,3], 9:[0,2], 10:[0,1] };
+  let svg = `<svg class="kundli-svg" viewBox="0 0 ${W} ${W}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="South Indian birth chart, Lagna ${kundliEsc(SIGNS[s.lagnaSignIdx].en)}">`;
+  svg += `<rect x="0" y="0" width="${W}" height="${W}" fill="#0e0f12"/>`;
+  for (let sign = 0; sign < 12; sign++) {
+    const [col, row] = pos[sign];
+    const x = col * c, y = row * c;
+    const house = ((sign - s.lagnaSignIdx + 12) % 12) + 1;
+    const isLagna = house === 1;
+    svg += `<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${isLagna ? 'rgba(232,184,109,0.14)' : 'transparent'}" stroke="rgba(232,184,109,0.35)" stroke-width="1.2"><title>${kundliEsc(SIGNS[sign].en)} (${kundliEsc(SIGNS[sign].sa)}) · House ${house}</title></rect>`;
+    svg += `<text x="${x + 6}" y="${y + 14}" font-size="10" fill="rgba(232,184,109,0.6)">${kundliEsc(SIGNS[sign].sa)}</text>`;
+    svg += `<text x="${x + c - 6}" y="${y + c - 7}" text-anchor="end" font-size="9" fill="rgba(138,136,128,0.9)">H${house}</text>`;
+    const items = s.natalPlanets.filter((p) => p.signIdx === sign).map(kundliPlanetSpan);
+    if (isLagna) {
+      svg += `<line x1="${x + c - 26}" y1="${y}" x2="${x + c}" y2="${y + 26}" stroke="${gold}" stroke-width="2"/>`;
+      items.unshift(`<tspan fill="#fde68a" font-weight="700">Asc ${Math.floor(s.ascSid % 30)}°</tspan>`);
     }
-  });
+    if (items.length) svg += kundliLines(items, x + c / 2, y + c / 2 + 4, 2, items.length > 4 ? 10 : 11);
+  }
+  const lc = pos[s.lagnaSignIdx];
+  svg += `<rect x="${lc[0] * c + 1.5}" y="${lc[1] * c + 1.5}" width="${c - 3}" height="${c - 3}" fill="none" stroke="${gold}" stroke-width="2.5"/>`;
+  svg += `<rect x="1" y="1" width="${W - 2}" height="${W - 2}" fill="none" stroke="rgba(232,184,109,0.55)" stroke-width="2"/>`;
+  // Centre panel: name, birth details and the Lagna, large
+  const d = s.dob;
+  svg += `<text x="200" y="152" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="${gold}" opacity="0.85">LAGNA · लग्न</text>`;
+  svg += `<text x="200" y="184" text-anchor="middle" font-size="24" font-family="'Cormorant Garamond', serif" fill="#fde68a">${kundliEsc(SIGNS[s.lagnaSignIdx].sa)} ${Math.floor(s.ascSid % 30)}°</text>`;
+  svg += `<text x="200" y="222" text-anchor="middle" font-size="15" font-style="italic" font-family="'Cormorant Garamond', serif" fill="${gold}">${kundliEsc(s.name)}</text>`;
+  svg += `<text x="200" y="242" text-anchor="middle" font-size="10" fill="#8a8880">${d.day}/${d.month}/${d.year} · ${String(d.hour).padStart(2,'0')}:${String(d.min).padStart(2,'0')}</text>`;
+  svg += `<text x="200" y="257" text-anchor="middle" font-size="10" fill="#8a8880">${kundliEsc(s.city)}</text>`;
+  svg += `</svg>`;
+  return svg;
 }
 
 // ─── Vimshottari Dasha list ────────────────────────────
@@ -10086,6 +10228,10 @@ function copyResultsToInline() {
   copy('remedyCards',       'ic-remedyCards');
   copy('dashaList',         'ic-dashaList');
   copy('kundliResult',      'ic-kundliResult');
+  const kSrc = document.getElementById('kundliResult'), kDst = document.getElementById('ic-kundliResult');
+  const tSrc = kSrc && kSrc.closest('.wheel-wrap') && kSrc.closest('.wheel-wrap').querySelector('.wheel-title');
+  const tDst = kDst && kDst.closest('.wheel-wrap') && kDst.closest('.wheel-wrap').querySelector('.wheel-title');
+  if (tSrc && tDst) tDst.textContent = tSrc.textContent;
 
   // Re-render the wheel into the ic- SVG
   const icSvg = document.getElementById('ic-chartSvg');
@@ -10350,16 +10496,8 @@ function varnaScore(n1, n2) {
 
 // ── Moon sign (from JD) ──────────────────────────────────
 function moonSign(jd) {
-  const T  = (jd - 2451545.0) / 36525;
-  let L = 218.3165 + 481267.8813*T;
-  const Dm = (297.8502 + 445267.1115*T)*Math.PI/180;
-  const Mm = (134.9634 + 477198.8676*T)*Math.PI/180;
-  const Ms = (357.5291 + 35999.0503*T)*Math.PI/180;
-  L += 6.2888*Math.sin(Mm) + 1.2740*Math.sin(2*Dm-Mm) + 0.6583*Math.sin(2*Dm) + 0.2136*Math.sin(2*Mm);
-  L = ((L % 360) + 360) % 360;
-  // Lahiri ayanamsha
-  const ayanamsha = 23.85 + 0.01396*((jd-2415020)/365.25);
-  const sid = ((L - ayanamsha) % 360 + 360) % 360;
+  // Same engine as the birth chart: full Moon series + Lahiri ayanamsha
+  const sid = siderealLon(tropicalLon('Moon', jd), jd);
   return { sign: Math.floor(sid/30)%12, deg: sid%30, nakIdx: Math.floor(sid/(360/27))%27 };
 }
 
