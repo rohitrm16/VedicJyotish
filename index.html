@@ -74,7 +74,8 @@
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 3rem;
+    gap: 1.5rem;
+    padding: 0 2rem;
     height: 64px;
     background: rgba(11,12,14,0.8);
     backdrop-filter: blur(16px);
@@ -86,18 +87,29 @@
     font-size: 1.35rem; font-weight: 600;
     letter-spacing: 0.04em; color: var(--text);
     text-decoration: none;
+    white-space: nowrap; flex-shrink: 0;
   }
   .nav-logo span { color: var(--orange); }
+  .nav-logo > span:first-child { margin-left: -10px; }
   .nav-sanskrit {
     font-family: 'Noto Serif Devanagari', serif;
     font-size: 0.85rem; color: var(--muted);
     margin-left: 6px; margin-top: 2px;
   }
-  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links {
+    display: flex; align-items: center; gap: 1.4rem;
+    flex: 1 1 auto; min-width: 0;
+    overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    padding: 0 16px;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a {
     color: var(--muted); text-decoration: none;
-    font-size: 0.85rem; font-weight: 400;
+    font-size: 0.82rem; font-weight: 400;
     letter-spacing: 0.03em;
+    white-space: nowrap; flex-shrink: 0;
     transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--text); }
@@ -107,6 +119,9 @@
     padding: 7px 18px;
     border-radius: 6px;
     font-weight: 500 !important;
+    font-size: 0.82rem;
+    text-decoration: none;
+    white-space: nowrap; flex-shrink: 0;
   }
   .nav-cta:hover { background: var(--orange2); color: #fff !important; }
 
@@ -522,8 +537,8 @@
   .footer-inner {
     max-width: 1200px; margin: 0 auto;
     padding: 3.5rem 2rem 2rem;
-    display: grid; grid-template-columns: 1.5fr repeat(3, 1fr);
-    gap: 3rem;
+    display: grid; grid-template-columns: 1.4fr repeat(4, 1fr);
+    gap: 2.5rem;
   }
   .footer-brand h3 {
     font-family: 'Cormorant Garamond', serif;
@@ -540,17 +555,34 @@
     padding: 1.25rem 2rem;
     border-top: 1px solid var(--border);
     display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.75rem 2rem;
   }
   .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
 
   /* ── RESPONSIVE ── */
   @media(max-width:900px) {
-    nav { padding: 0 1.25rem; }
-    .nav-links { display: none; }
+    nav { padding: 0 1.25rem; gap: 0.75rem; }
+    .nav-sanskrit { display: none; }
+    .nav-links { gap: 1.1rem; }
     .houses-layout { grid-template-columns: 1fr; }
-    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-brand p { max-width: 420px; }
     .intro-grid { grid-template-columns: 1fr; }
     .intro-card { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+  @media(min-width:901px) and (max-width:1200px) {
+    .footer-inner { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-brand p { max-width: 460px; }
+  }
+  @media(max-width:1200px) {
+    .footer-bottom { padding-bottom: 5rem; }
+  }
+  @media(max-width:520px) {
+    .nav-links { display: none; }
+    .nav-cta { padding: 6px 12px; font-size: 0.75rem; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
   }
 
   /* ── NAVAMSA ── */
@@ -2417,8 +2449,9 @@
     <a href="#gemavoid">⛔ Gem Rules</a>
     <a href="#numcasestudy">📖 Case Studies</a>
     <a href="#corpnumerology">📈 Rise &amp; Fall</a>
-    <a href="#" class="nav-cta" onclick="openCalculator();return false;">Get Your Chart</a>
+    <a href="#muhurta">🗓 Muhurta</a>
   </div>
+  <a href="#" class="nav-cta" onclick="openCalculator();return false;">Get Your Chart</a>
 </nav>
 
 <!-- HERO -->
@@ -6755,6 +6788,471 @@ function runCorpDiag() {
 }
 </script>
 
+<!-- ══════════════════════════════════════════════════ -->
+<!-- MUHURTA FINDER                                     -->
+<!-- ══════════════════════════════════════════════════ -->
+<style>
+  .muhurta-bg { background: var(--bg2); border-top: 1px solid var(--border); }
+  .muhurta-form {
+    margin-top: 2.25rem;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.5rem;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr auto; gap: 1rem; align-items: end;
+  }
+  .muhurta-field label {
+    display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 0.45rem;
+  }
+  .muhurta-field select, .muhurta-field input {
+    width: 100%; box-sizing: border-box;
+    background: var(--bg2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.7rem 0.8rem; font: inherit; font-size: 0.9rem;
+    color-scheme: dark;
+  }
+  .muhurta-field select:focus, .muhurta-field input:focus { outline: none; border-color: var(--gold); }
+  .muhurta-btn {
+    background: var(--orange); color: #fff; border: none; border-radius: 8px;
+    padding: 0.75rem 1.4rem; font: inherit; font-weight: 500; font-size: 0.9rem;
+    cursor: pointer; white-space: nowrap; transition: background 0.2s;
+  }
+  .muhurta-btn:hover { background: var(--orange2); }
+  .muhurta-hint { grid-column: 1 / -1; font-size: 0.78rem; color: var(--muted); margin: 0; }
+  .muhurta-error { color: #f87171; font-size: 0.85rem; margin-top: 1rem; }
+  .muhurta-note {
+    margin-top: 2rem; padding: 1rem 1.25rem;
+    border-left: 3px solid var(--gold); background: rgba(232,184,109,0.06);
+    border-radius: 0 10px 10px 0; color: var(--text); font-size: 0.9rem; line-height: 1.6;
+  }
+  .muhurta-note strong { color: var(--gold); }
+  .muhurta-summary { margin-top: 1.25rem; color: var(--muted); font-size: 0.82rem; }
+  .muhurta-grid {
+    margin-top: 1.25rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;
+  }
+  .muhurta-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .muhurta-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+  .muhurta-rank { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); }
+  .muhurta-date { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500; line-height: 1.1; color: var(--text); }
+  .muhurta-day { color: var(--muted); font-size: 0.82rem; }
+  .muhurta-score {
+    flex-shrink: 0; min-width: 3.2rem; text-align: center;
+    border: 1px solid rgba(232,184,109,0.35); border-radius: 10px; padding: 0.35rem 0.5rem;
+    color: var(--gold); font-weight: 600; font-size: 1.1rem; line-height: 1.1;
+  }
+  .muhurta-score small { display: block; font-size: 0.6rem; font-weight: 400; color: var(--muted); letter-spacing: 0.08em; }
+  .muhurta-meta { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.75rem; font-size: 0.82rem; }
+  .muhurta-meta dt { color: var(--muted); }
+  .muhurta-meta dd { margin: 0; color: var(--text); }
+  .muhurta-reasons { list-style: none; margin: 0.25rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid var(--border); font-size: 0.78rem; line-height: 1.5; }
+  .muhurta-reasons li { padding-left: 1.1rem; position: relative; color: var(--muted); }
+  .muhurta-reasons li::before { position: absolute; left: 0; }
+  .muhurta-reasons li.good { color: #a7f3d0; }
+  .muhurta-reasons li.good::before { content: '✓'; color: #34d399; }
+  .muhurta-reasons li.bad { color: #fecaca; }
+  .muhurta-reasons li.bad::before { content: '✗'; color: #f87171; }
+  .muhurta-disclaimer {
+    margin-top: 2rem; font-size: 0.78rem; color: var(--muted); line-height: 1.6;
+    border: 1px dashed var(--border); border-radius: 10px; padding: 0.9rem 1.1rem;
+  }
+  .muhurta-cta {
+    margin-top: 2.5rem; padding: 2rem; border-radius: 14px;
+    border: 1px solid rgba(232,184,109,0.25);
+    background: linear-gradient(135deg, rgba(232,184,109,0.08), rgba(249,115,22,0.06));
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .muhurta-cta h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; margin: 0 0 0.35rem; }
+  .muhurta-cta p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+  .muhurta-cta a {
+    background: var(--orange); color: #fff; text-decoration: none; border-radius: 8px;
+    padding: 0.8rem 1.5rem; font-weight: 500; font-size: 0.9rem; white-space: nowrap;
+  }
+  .muhurta-cta a:hover { background: var(--orange2); }
+  @media (max-width: 1000px) {
+    .muhurta-form { grid-template-columns: 1fr 1fr; }
+    .muhurta-field-event, .muhurta-field-nak { grid-column: 1 / -1; }
+    .muhurta-btn { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .muhurta-form { grid-template-columns: 1fr; padding: 1.1rem; }
+    .muhurta-cta { padding: 1.4rem; }
+    .muhurta-cta a { width: 100%; text-align: center; box-sizing: border-box; }
+  }
+</style>
+
+<section class="muhurta-bg" id="muhurta">
+  <div class="section-inner">
+    <p class="section-label reveal">Muhurta · मुहूर्त</p>
+    <h2 class="section-title reveal">Muhurta <em>Finder</em></h2>
+    <p class="section-desc reveal">Pick an event and a date range. Each day is scored on its tithi, nakshatra and weekday, plus Tara Bala if you give your birth nakshatra. Amavasya and Kharmas days are left out.</p>
+
+    <form class="muhurta-form" id="muhurtaForm" novalidate>
+      <div class="muhurta-field muhurta-field-event">
+        <label for="muhurtaEvent">Event</label>
+        <select id="muhurtaEvent"></select>
+      </div>
+      <div class="muhurta-field">
+        <label for="muhurtaFrom">From</label>
+        <input type="date" id="muhurtaFrom">
+      </div>
+      <div class="muhurta-field">
+        <label for="muhurtaTo">To</label>
+        <input type="date" id="muhurtaTo">
+      </div>
+      <div class="muhurta-field muhurta-field-nak">
+        <label for="muhurtaNak">Birth nakshatra (optional)</label>
+        <select id="muhurtaNak"><option value="">Not sure / skip</option></select>
+      </div>
+      <button type="submit" class="muhurta-btn" id="muhurtaFindBtn">Find dates</button>
+      <p class="muhurta-hint">Choosing your birth nakshatra turns on Tara Bala, which scores each day against your own star.</p>
+    </form>
+
+    <div id="muhurtaOutput" aria-live="polite"></div>
+
+    <p class="muhurta-disclaimer">
+      <strong>Please note:</strong> these dates are approximate and work at the level of a whole day. The tithi and nakshatra shown are the ones in force at about 06:00 IST, and either can change during the day. Days touched by Amavasya or Kharmas at any point are left out. Check a printed panchang, or ask an astrologer, before finalising. Surgery suggestions are for <strong>elective</strong> procedures only: always follow your doctor's advice first, and never delay urgent treatment for a muhurta.
+    </p>
+
+    <div class="muhurta-cta">
+      <div>
+        <h3>Want a personalised muhurta checked against your chart?</h3>
+        <p>We match the hour as well as the day to your birth chart, dasha and lagna.</p>
+      </div>
+      <!-- TODO: replace href="#contact" with your WhatsApp or booking URL, e.g. https://wa.me/<number>?text=Muhurta%20consultation -->
+      <a href="#contact" id="muhurtaBookBtn">Book a muhurta consultation</a>
+    </div>
+  </div>
+</section>
+
+<script>
+/* Muhurta Finder: day-level panchang and scoring, all offline.
+   Everything lives inside this IIFE so nothing clashes with other globals. */
+(function muhurtaModule() {
+  'use strict';
+
+  const MUHURTA_NAKSHATRAS = [
+    'Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha',
+    'Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha',
+    'Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'
+  ];
+  const MUHURTA_TITHI_NAMES = [
+    'Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami',
+    'Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi'
+  ];
+  const MUHURTA_WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MUHURTA_RASHIS = ['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrischika','Dhanu','Makara','Kumbha','Meena'];
+  const MUHURTA_TARAS = ['Janma','Sampat','Vipat','Kshema','Pratyari','Sadhaka','Vadha','Mitra','Parama Mitra'];
+  const MUHURTA_RIKTA = [4, 9, 14];   // Chaturthi, Navami, Chaturdashi (both pakshas)
+
+  // Nakshatra and tithi numbers are 1-based. Weekdays: 0 = Sunday.
+  const MUHURTA_EVENTS = {
+    business: {
+      label: 'Business launch',
+      goodNak: [1, 4, 5, 7, 8, 12, 13, 14, 15, 17, 21, 22, 23, 24, 26, 27],
+      badNak: [2, 3, 6, 9, 18, 19],
+      goodDays: [1, 3, 4, 5],
+      badDays: [2, 6],
+      goodTithi: [2, 3, 5, 6, 7, 10, 11, 13],
+      paksha: 'shukla',
+      note: 'Start a business in Shukla Paksha (waxing Moon) on a Wednesday, Thursday or Friday. Movable and light nakshatras such as Pushya, Hasta and Revati favour trade, and Mercury (Wednesday) rules commerce.'
+    },
+    property: {
+      label: 'Property purchase',
+      goodNak: [4, 5, 8, 12, 17, 21, 22, 26, 27],
+      badNak: [2, 3, 6, 9, 18, 19],
+      goodDays: [1, 4, 5],
+      badDays: [2],
+      goodTithi: [2, 3, 5, 6, 7, 10, 11, 13, 15],
+      paksha: 'shukla',
+      note: 'For land and homes, fixed (Dhruva) nakshatras matter most: Rohini, Uttara Phalguni, Uttara Ashadha and Uttara Bhadrapada. They give stability and long ownership. Thursday and Friday are best, and Tuesday (Mars, disputes) is avoided.'
+    },
+    marriage: {
+      label: 'Marriage',
+      goodNak: [4, 5, 10, 12, 13, 15, 17, 19, 21, 26, 27],
+      badNak: [2, 3, 6, 9, 18, 24],
+      goodDays: [1, 3, 4, 5],
+      badDays: [2, 6],
+      goodTithi: [2, 3, 5, 7, 10, 11, 13],
+      paksha: 'shukla',
+      note: 'The classical vivaha nakshatras are Rohini, Mrigashira, Magha, Uttara Phalguni, Hasta, Swati, Anuradha, Mula, Uttara Ashadha, Uttara Bhadrapada and Revati. Weddings are not held in Kharmas, and many families also avoid Chaturmas and the times when Jupiter or Venus is combust. Always have the couple\u2019s kundali matched as well.'
+    },
+    vehicle: {
+      label: 'Vehicle purchase',
+      goodNak: [1, 5, 7, 8, 13, 14, 15, 17, 22, 23, 24, 27],
+      badNak: [2, 3, 6, 9, 18, 19],
+      goodDays: [1, 3, 4, 5],
+      badDays: [2, 6],
+      goodTithi: [2, 3, 5, 6, 7, 10, 11, 13],
+      paksha: 'shukla',
+      note: 'Movable (Chara) and light (Laghu) nakshatras suit things that travel: Ashwini, Punarvasu, Pushya, Hasta, Swati and Shravana. Avoid Tuesday and Saturday, because Mars and Saturn are linked with accidents and breakdowns.'
+    },
+    surgery: {
+      label: 'Elective surgery',
+      goodNak: [1, 6, 8, 9, 13, 18, 19, 22],
+      badNak: [2, 3, 10, 16, 20, 25],
+      goodDays: [2, 6, 0],
+      badDays: [],
+      goodTithi: [5, 6, 7, 10, 11, 13],
+      paksha: 'krishna',
+      avoidPurnima: true,
+      note: 'Surgery is traditionally done in Krishna Paksha (waning Moon), when the body is thought to hold less fluid. Sharp (Tikshna) nakshatras such as Ardra, Ashlesha, Jyeshtha and Mula suit cutting, and Tuesday (Mars, the surgeon\u2019s planet) is favoured. Purnima and Amavasya are avoided. This is for elective procedures only: medical advice comes first.'
+    },
+    job: {
+      label: 'Job joining',
+      goodNak: [1, 4, 5, 7, 8, 12, 13, 14, 17, 21, 22, 27],
+      badNak: [2, 3, 6, 9, 18, 19],
+      goodDays: [0, 1, 3, 4, 5],
+      badDays: [2, 6],
+      goodTithi: [2, 3, 5, 7, 10, 11, 12, 13],
+      paksha: 'shukla',
+      note: 'Join a new job on a Sunday (the Sun, authority), Wednesday or Thursday, in a nakshatra such as Pushya, Hasta, Anuradha or Shravana. Thursday (Jupiter) is especially good for roles in teaching, finance or management.'
+    }
+  };
+
+  /* ── Astronomy (low precision, plenty for day-level work) ── */
+  const muhurtaRad = Math.PI / 180;
+  const muhurtaNorm = (x) => ((x % 360) + 360) % 360;
+
+  function muhurtaJulianDay(y, m, d) {
+    // 06:00 IST = 00:30 UTC, roughly sunrise across India
+    return Date.UTC(y, m - 1, d, 0, 30) / 86400000 + 2440587.5;
+  }
+
+  function muhurtaSunLongitude(jd) {
+    const n = jd - 2451545.0;
+    const L = 280.46646 + 0.98564736 * n;
+    const M = (357.52911 + 0.98560028 * n) * muhurtaRad;
+    const C = 1.914602 * Math.sin(M) + 0.019993 * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
+    const omega = (125.04 - 0.052954 * n) * muhurtaRad;
+    return muhurtaNorm(L + C - 0.00569 - 0.00478 * Math.sin(omega));
+  }
+
+  function muhurtaMoonLongitude(jd) {
+    const n = jd - 2451545.0;
+    const L = 218.3164477 + 13.17639648 * n;
+    const D = (297.8501921 + 12.19074912 * n) * muhurtaRad;
+    const M = (357.5291092 + 0.98560028 * n) * muhurtaRad;
+    const Mp = (134.9633964 + 13.06499295 * n) * muhurtaRad;
+    const F = (93.2720950 + 13.22935024 * n) * muhurtaRad;
+    const lon = L
+      + 6.288774 * Math.sin(Mp)
+      + 1.274027 * Math.sin(2 * D - Mp)
+      + 0.658314 * Math.sin(2 * D)
+      + 0.213618 * Math.sin(2 * Mp)
+      - 0.185116 * Math.sin(M)
+      - 0.114332 * Math.sin(2 * F)
+      + 0.058793 * Math.sin(2 * D - 2 * Mp)
+      + 0.057066 * Math.sin(2 * D - M - Mp)
+      + 0.053322 * Math.sin(2 * D + Mp)
+      + 0.045758 * Math.sin(2 * D - M)
+      - 0.040923 * Math.sin(M - Mp)
+      - 0.034720 * Math.sin(D)
+      - 0.030383 * Math.sin(M + Mp)
+      + 0.015327 * Math.sin(2 * D - 2 * F)
+      - 0.012528 * Math.sin(Mp + 2 * F)
+      + 0.010980 * Math.sin(Mp - 2 * F)
+      + 0.010675 * Math.sin(4 * D - Mp)
+      + 0.010034 * Math.sin(3 * Mp)
+      + 0.008548 * Math.sin(4 * D - 2 * Mp)
+      - 0.007888 * Math.sin(2 * D + M - Mp)
+      - 0.006766 * Math.sin(2 * D + M)
+      - 0.005163 * Math.sin(D - Mp);
+    return muhurtaNorm(lon);
+  }
+
+  function muhurtaAyanamsa(jd) {
+    // Lahiri (Chitrapaksha), linear approximation around J2000
+    return 23.853 + 0.0139693 * ((jd - 2451545.0) / 365.25);
+  }
+
+  function muhurtaPanchang(y, m, d) {
+    const jd = muhurtaJulianDay(y, m, d);
+    const sun = muhurtaSunLongitude(jd);
+    const moon = muhurtaMoonLongitude(jd);
+    const ayan = muhurtaAyanamsa(jd);
+    const sunSid = muhurtaNorm(sun - ayan);
+    const moonSid = muhurtaNorm(moon - ayan);
+    const elong = muhurtaNorm(moon - sun);
+    const tithi = Math.floor(elong / 12) + 1;               // 1..30
+    const paksha = tithi <= 15 ? 'shukla' : 'krishna';
+    const tithiInPaksha = tithi <= 15 ? tithi : tithi - 15;  // 1..15
+    let tithiName;
+    if (tithi === 15) tithiName = 'Purnima';
+    else if (tithi === 30) tithiName = 'Amavasya';
+    else tithiName = MUHURTA_TITHI_NAMES[tithiInPaksha - 1];
+    const nakshatra = Math.floor(moonSid / (360 / 27)) + 1;  // 1..27
+    const sunRashi = Math.floor(sunSid / 30);                // 0 = Mesha
+    const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    // Sample sunrise, midday and next sunrise so a tithi or sign change
+    // during the day still counts for that day.
+    let amavasya = false, purnima = false, kharmasRashi = -1;
+    [0, 0.5, 1].forEach((off) => {
+      const j = jd + off;
+      const s = muhurtaSunLongitude(j);
+      const t = Math.floor(muhurtaNorm(muhurtaMoonLongitude(j) - s) / 12) + 1;
+      const r = Math.floor(muhurtaNorm(s - muhurtaAyanamsa(j)) / 30);
+      if (t === 30) amavasya = true;
+      if (t === 15) purnima = true;
+      if ((r === 8 || r === 11) && kharmasRashi < 0) kharmasRashi = r;
+    });
+    return { y, m, d, tithi, tithiInPaksha, tithiName, paksha, nakshatra, sunRashi, weekday, sunSid, moonSid, amavasya, purnima, kharmasRashi };
+  }
+
+  function muhurtaTaraBala(birthNak, dayNak) {
+    const count = ((dayNak - birthNak + 27) % 27) + 1;   // 1..27
+    return ((count - 1) % 9) + 1;                         // 1..9
+  }
+
+  /* ── Scoring ── */
+  function muhurtaScoreDay(p, ev, birthNak) {
+    const reasons = [];
+    const add = (pts, text) => { reasons.push({ good: pts >= 0, text }); return pts; };
+
+    if (p.amavasya) return { excluded: 'Amavasya (new Moon)' };
+    if (p.kharmasRashi >= 0) {
+      return { excluded: 'Kharmas (Sun in ' + MUHURTA_RASHIS[p.kharmasRashi] + ')' };
+    }
+    if (ev.avoidPurnima && p.purnima) return { excluded: 'Purnima (avoided for surgery)' };
+
+    let score = 50;
+    const nakName = MUHURTA_NAKSHATRAS[p.nakshatra - 1];
+    if (ev.goodNak.includes(p.nakshatra)) score += add(20, nakName + ' is a favoured nakshatra for this event');
+    else if (ev.badNak.includes(p.nakshatra)) score += add(-15, nakName + ' is not recommended for this event');
+
+    if (MUHURTA_RIKTA.includes(p.tithiInPaksha)) score += add(-20, p.tithiName + ' is a Rikta (empty) tithi');
+    else if (ev.goodTithi.includes(p.tithiInPaksha) || (p.tithi === 15 && ev.goodTithi.includes(15))) {
+      score += add(10, p.tithiName + ' is an auspicious tithi for this');
+    }
+
+    const dayName = MUHURTA_WEEKDAYS[p.weekday];
+    if (ev.goodDays.includes(p.weekday)) score += add(10, dayName + ' is a favourable weekday');
+    else if (ev.badDays.includes(p.weekday)) score += add(-10, dayName + ' is usually avoided for this');
+
+    if (p.paksha === ev.paksha) {
+      score += add(5, (p.paksha === 'shukla' ? 'Shukla Paksha (waxing Moon)' : 'Krishna Paksha (waning Moon)') + ' suits this event');
+    } else {
+      score += add(-5, (p.paksha === 'shukla' ? 'Shukla Paksha' : 'Krishna Paksha') + ' is the less preferred half of the month');
+    }
+
+    if (birthNak) {
+      const t = muhurtaTaraBala(birthNak, p.nakshatra);
+      const tName = MUHURTA_TARAS[t - 1] + ' Tara';
+      if ([2, 4, 6, 8, 9].includes(t)) score += add(10, 'Tara Bala: ' + tName + ' (favourable for you)');
+      else if (t === 7) score += add(-25, 'Tara Bala: ' + tName + ' (strongly unfavourable for you)');
+      else if (t === 3 || t === 5) score += add(-15, 'Tara Bala: ' + tName + ' (unfavourable for you)');
+      else score += add(-5, 'Tara Bala: Janma Tara (your birth star, mixed)');
+    }
+
+    return { score: Math.max(0, Math.min(100, score)), reasons };
+  }
+
+  function muhurtaParseDate(s) {
+    const mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    return mm ? { y: +mm[1], m: +mm[2], d: +mm[3] } : null;
+  }
+  function muhurtaIso(dt) {
+    return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
+  }
+
+  function muhurtaFind(eventKey, fromStr, toStr, birthNak) {
+    const ev = MUHURTA_EVENTS[eventKey];
+    const from = muhurtaParseDate(fromStr), to = muhurtaParseDate(toStr);
+    if (!ev || !from || !to) return { error: 'Please choose an event and both dates.' };
+    let t = Date.UTC(from.y, from.m - 1, from.d);
+    const end = Date.UTC(to.y, to.m - 1, to.d);
+    if (end < t) return { error: 'The end date must be on or after the start date.' };
+    if ((end - t) / 86400000 > 366) return { error: 'Please choose a range of one year or less.' };
+
+    const scored = [];
+    let excluded = 0, total = 0;
+    for (; t <= end; t += 86400000) {
+      const dt = new Date(t);
+      const p = muhurtaPanchang(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+      const r = muhurtaScoreDay(p, ev, birthNak);
+      total++;
+      if (r.excluded) { excluded++; continue; }
+      scored.push({ p, score: r.score, reasons: r.reasons, iso: muhurtaIso(dt) });
+    }
+    scored.sort((a, b) => b.score - a.score || (a.iso < b.iso ? -1 : 1));
+    return { event: ev, results: scored.slice(0, 8), total, excluded };
+  }
+
+  /* ── UI ── */
+  const muhurtaEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MUHURTA_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function muhurtaRender(out, res) {
+    if (res.error) { out.innerHTML = '<p class="muhurta-error">' + muhurtaEsc(res.error) + '</p>'; return; }
+    let html = '<div class="muhurta-note"><strong>' + muhurtaEsc(res.event.label) + ':</strong> ' + muhurtaEsc(res.event.note) + '</div>';
+    html += '<p class="muhurta-summary">Checked ' + res.total + ' day' + (res.total === 1 ? '' : 's') +
+      '; ' + res.excluded + ' left out for Amavasya, Kharmas or other hard rules. Best ' + res.results.length + ' shown, highest score first.</p>';
+    if (!res.results.length) {
+      html += '<p class="muhurta-error">No suitable days in this range. Try a longer or different range.</p>';
+      out.innerHTML = html; return;
+    }
+    html += '<div class="muhurta-grid">';
+    res.results.forEach((r, i) => {
+      const p = r.p;
+      html += '<article class="muhurta-card" data-date="' + r.iso + '">' +
+        '<div class="muhurta-card-top"><div>' +
+          '<div class="muhurta-rank">#' + (i + 1) + '</div>' +
+          '<div class="muhurta-date">' + p.d + ' ' + MUHURTA_MONTHS[p.m - 1] + ' ' + p.y + '</div>' +
+          '<div class="muhurta-day">' + MUHURTA_WEEKDAYS[p.weekday] + '</div>' +
+        '</div><div class="muhurta-score">' + r.score + '<small>SCORE</small></div></div>' +
+        '<dl class="muhurta-meta">' +
+          '<dt>Tithi</dt><dd>' + (p.paksha === 'shukla' ? 'Shukla ' : 'Krishna ') + muhurtaEsc(p.tithiName) + '</dd>' +
+          '<dt>Nakshatra</dt><dd>' + muhurtaEsc(MUHURTA_NAKSHATRAS[p.nakshatra - 1]) + '</dd>' +
+        '</dl>' +
+        '<ul class="muhurta-reasons">' + r.reasons.map((x) => '<li class="' + (x.good ? 'good' : 'bad') + '">' + muhurtaEsc(x.text) + '</li>').join('') + '</ul>' +
+        '</article>';
+    });
+    html += '</div>';
+    out.innerHTML = html;
+  }
+
+  function muhurtaInit() {
+    const form = document.getElementById('muhurtaForm');
+    if (!form) return;
+    const evSel = document.getElementById('muhurtaEvent');
+    const nakSel = document.getElementById('muhurtaNak');
+    const fromIn = document.getElementById('muhurtaFrom');
+    const toIn = document.getElementById('muhurtaTo');
+    const out = document.getElementById('muhurtaOutput');
+
+    Object.keys(MUHURTA_EVENTS).forEach((k) => {
+      const o = document.createElement('option');
+      o.value = k; o.textContent = MUHURTA_EVENTS[k].label;
+      evSel.appendChild(o);
+    });
+    MUHURTA_NAKSHATRAS.forEach((n, i) => {
+      const o = document.createElement('option');
+      o.value = String(i + 1); o.textContent = (i + 1) + '. ' + n;
+      nakSel.appendChild(o);
+    });
+
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    fromIn.value = muhurtaIso(new Date(today));
+    toIn.value = muhurtaIso(new Date(today + 90 * 86400000));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const res = muhurtaFind(evSel.value, fromIn.value, toIn.value, nakSel.value ? +nakSel.value : 0);
+      muhurtaRender(out, res);
+    });
+  }
+
+  // Exposed under one namespaced name, for testing in the console
+  window.muhurtaFinder = { find: muhurtaFind, panchang: muhurtaPanchang, events: MUHURTA_EVENTS };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', muhurtaInit);
+  else muhurtaInit();
+})();
+</script>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -6796,6 +7294,7 @@ function runCorpDiag() {
       <a href="#gemavoid">Gemstone Rules</a>
       <a href="#gemavoid">What to Avoid</a>
       <a href="#corpnumerology">Corporate Rise &amp; Fall</a>
+      <a href="#muhurta">Muhurta Finder</a>
     </div>
   </div>
   <div class="footer-bottom">
